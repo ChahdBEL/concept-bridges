@@ -1,0 +1,11 @@
+# raw data is never committed (size + license): see scripts/00_download_instructions.md
+data/raw/*
+!data/raw/.gitkeep
+data/esi/raw/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+scripts/data/

@@ -1,0 +1,71 @@
+{
+  "audit": {
+    "raw_rows": 51858,
+    "raw_institutions": 13,
+    "after_excluding_no_description_institutions": 48579,
+    "after_min_words": 46634,
+    "after_dedup_canonical_code": 15977,
+    "after_dedup_same_description": 15038,
+    "final_courses": 15038,
+    "final_institutions": 11
+  },
+  "n_courses": 3492,
+  "n_concepts": 173,
+  "n_institutions": 11,
+  "n_pairs": 877,
+  "n_rules": 138,
+  "best_method_by_louo": "s_aa_count",
+  "method_used_in_app": "s_aa_count",
+  "prereq_edges_used": 1984,
+  "config": {
+    "ALGORITHMS": [
+      "apriori",
+      "fpgrowth",
+      "hmine"
+    ],
+    "APP_MIN_COUNT": 10,
+    "APP_TOP_N": 15,
+    "ATTRIBUTION": "Contains data from: Turaev, S., John, M., Aldabet, S., Awad, M., Zaki, N., Shuaib, K. (2026). A Confound-Annotated Multi-Institution Curriculum Dataset with Parsed Prerequisite Logic. Mendeley Data (CC BY 4.0). Course descriptions belong to the source universities.",
+    "BOOTSTRAP_N": 500,
+    "EARLY_EDITIONS_END": "2019-2020",
+    "EVAL_MIN_EDGE_LIFT": 1.5,
+    "EVAL_MIN_PRE_COUNT": 3,
+    "EXCLUDE_INSTITUTIONS": [
+      "University of Bahrain",
+      "California Institute of Technology"
+    ],
+    "GRAPH_MIN_COUNT": 8,
+    "GRAPH_MIN_NPMI": 0.1,
+    "KS": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "LOUO_MIN_COURSES": 250,
+    "LOUO_MIN_EDGES": 80,
+    "LOUO_MIN_PRE_COUNT": 2,
+    "MAX_CONCEPT_FRACTION": 0.25,
+    "MAX_DESC_WORDS": 300,
+    "MAX_ITEMSET_LEN": 3,
+    "MIN_CONCEPTS_PER_COURSE": 2,
+    "MIN_CONCEPT_COUNT": 8,
+    "MIN_CONFIDENCE": 0.15,
+    "MIN_DESC_WORDS": 15,
+    "MIN_LIFT": 1.5,
+    "MIN_PAIR_COUNT": 6,
+    "MIN_SUPPORT": 0.004,
+    "PANEL_INSTITUTION": "United Arab Emirates University",
+    "PARTIAL_PREREQ_INSTITUTIONS": [
+      "King Saud University",
+      "Kuwait University"
+    ],
+    "SEED": 42,
+    "SUPPORT_GRID": [
+      0.001,
+      0.002,
+      0.004,
+      0.008
+    ]
+  }
+}

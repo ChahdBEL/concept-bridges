@@ -1,0 +1,9 @@
+step,value
+raw_rows,51858
+raw_institutions,13
+after_excluding_no_description_institutions,48579
+after_min_words,46634
+after_dedup_canonical_code,15977
+after_dedup_same_description,15038
+final_courses,15038
+final_institutions,11
