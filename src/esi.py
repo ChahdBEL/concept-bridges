@@ -1,5 +1,6 @@
 """OPTIONAL local case study on ESI module sheets (data/esi/modules.csv, produced by scripts/esi_scraper.ipynb).
 Columns needed: programme, module, prerequis, objectifs, contenu. French text works because the dictionary has French synonyms."""
+import re
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
@@ -28,16 +29,22 @@ def add_concepts(m: pd.DataFrame, extractor):
     return m
 
 
+def _compact(s):
+    return re.sub(r"[^a-z0-9]", "", norm(s))
+
+
 def prereq_edges(m: pd.DataFrame):
-    """A module is a prerequisite of another when its (normalised) title appears in the other's `prerequis` text."""
-    titles = {r.module_id: norm(r.module) for r in m.itertuples() if len(norm(r.module)) >= 6}
+    """A module is a prerequisite of another when its title (spaces/accents ignored) or its code appears in the other's `prerequis` text."""
+    titles = {r.module_id: _compact(r.module) for r in m.itertuples() if len(_compact(r.module)) >= 6}
+    codes = {r.module_id: _compact(getattr(r, "code_ue", "")) for r in m.itertuples()}
     rows = []
     for r in m.itertuples():
-        pre = norm(r.prerequis)
-        if not pre:
+        pre_raw = norm(r.prerequis)
+        if not pre_raw:
             continue
+        pre_c, toks = _compact(r.prerequis), set(pre_raw.split())
         for mid, t in titles.items():
-            if mid != r.module_id and t in pre:
+            if mid != r.module_id and (t in pre_c or (len(codes[mid]) >= 3 and codes[mid] in toks)):
                 rows.append((mid, r.module_id))
     return pd.DataFrame(rows, columns=["src_id", "tgt_id"]).drop_duplicates()
 
