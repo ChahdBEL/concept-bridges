@@ -118,7 +118,8 @@ def run_all(verbose=True):
     louo = ev.leave_one_university_out(kept, X, P["edges"], family, ev_courses=S["evc"])
     louo.to_csv(C.RES / "eval_louo.csv", index=False)
     summ = (louo.groupby(["method", "k"]).agg(mean_lift=("lift_over_random", "mean"),
-            min_lift=("lift_over_random", "min"), n_universities=("held_out", "nunique")).reset_index())
+            min_lift=("lift_over_random", "min"), mean_lift_matched=("lift_over_matched", "mean"),
+            min_lift_matched=("lift_over_matched", "min"), n_universities=("held_out", "nunique")).reset_index())
     summ.to_csv(C.RES / "eval_louo_summary.csv", index=False)
     best = (summ[summ.k == 50].sort_values(["mean_lift", "min_lift"], ascending=False).iloc[0].method)
     log("best by LOUO (k=50):", best)

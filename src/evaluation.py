@@ -75,15 +75,26 @@ def score_methods(pairs: pd.DataFrame, G=None):
     return p
 
 
-def precision_at_k(pool: pd.DataFrame, score_col, ks=C.KS, label_col="label"):
-    """Rows: k. Also returns the pool base rate (= expected precision of a random ranking)."""
+def precision_at_k(pool: pd.DataFrame, score_col, ks=C.KS, label_col="label", freq_col="count", n_bins=10):
+    """Rows: k. Also returns the pool base rate (= expected precision of a random ranking) and a
+    FREQUENCY-MATCHED base rate: for each pair in the top k, the share of positives among pool pairs in the
+    same co-occurrence-count bin (deciles). lift_over_matched answers "is this just frequency?"."""
     base = pool[label_col].mean()
+    if freq_col in pool.columns and len(pool) >= n_bins:
+        b = pd.qcut(pool[freq_col].rank(method="first"), q=n_bins, labels=False, duplicates="drop")
+        bin_rate = pool.groupby(b)[label_col].mean()
+        pool = pool.assign(_bin_rate=b.map(bin_rate))
+    else:
+        pool = pool.assign(_bin_rate=base)
     ranked = pool.sort_values(score_col, ascending=False, kind="mergesort")
     out = []
     for k in ks:
         top = ranked.head(k)
+        matched = top["_bin_rate"].mean()
         out.append(dict(method=score_col, k=k, precision=top[label_col].mean(), base_rate=base,
                         lift_over_random=(top[label_col].mean() / base) if base > 0 else np.nan,
+                        matched_base_rate=matched,
+                        lift_over_matched=(top[label_col].mean() / matched) if matched > 0 else np.nan,
                         n_positive_in_pool=int(pool[label_col].sum())))
     return out
 
