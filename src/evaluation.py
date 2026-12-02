@@ -72,6 +72,8 @@ def score_methods(pairs: pd.DataFrame, G=None):
         r = lambda s: s.rank(pct=True)
         p["s_fusion"] = (r(p.npmi) + r(p.s_adamic_adar) + r(p.s_lift_x_logcount)) / 3
         p["s_aa_count"] = (r(p.s_adamic_adar) + r(p["count"])) / 2     # graph proximity + frequency
+        mx = np.maximum(p.count_a, p.count_b)
+        p["s_aa_count_spec"] = (r(p.s_adamic_adar) + r(p["count"]) + (1 - r(mx))) / 3   # + penalty for very common concepts
     return p
 
 
