@@ -24,14 +24,16 @@ Change a row ONLY if A, B and C agree. Then update this file AND `src/config.py`
 | 19 | Licence | CC BY attribution in app sidebar, README, report. Course descriptions belong to the universities |
 | 20 | Dictionary governance | Any dictionary change: A edits, B reviews, line added to `docs/dictionary_changelog.md`, then `make run`. Ambiguous bare words are forbidden (see docs/DICTIONARY_GUIDE.md) |
 
-## Verified facts (A fills on 28 Nov, from YOUR run, not from this file)
-- Download date and file sizes: ...
-- Raw rows / universities: ... / ...
-- Courses after filtering and deduplication: ...
-- Courses kept as transactions (>= 2 concepts): ...   Concepts kept: ...
-- Prerequisite edges usable for evaluation: ...
-- Positive pairs / pool size: ... / ...
-- Best method by leave-one-university-out: ...
+## Verified facts (from the run of 3 Dec 2026)
+- Raw rows / universities: 51,858 / 13
+- After excluding universities without descriptions: 48,579; after the minimum-words filter: 46,634
+- After dedup on canonical code: 15,977; after dedup on same description: 15,038 courses, 11 universities
+- Courses kept as transactions (>= 2 concepts): 3,757   Concepts kept: 176
+- Pairs: 947; rules: 114
+- Prerequisite edges used: 2,055 (as reported in model_card.json)
+- Best method by leave-one-university-out: s_aa_count (k=50)
+- Positive pairs / pool size: 240 / about 582 (pool derived from the base rate 0.4124; confirm)
+- ESI check: 94 edges found by title matching; pool 201; 85 positives; s_link p@10 = 0.80 (lift 1.89, matched 1.16)
 
 ## Why some choices (read before the oral)
 - **Why deduplicate**: UAEU has 11 editions (58% of the rows). Without it, repeated courses inflate every count and the evaluation.
