@@ -1,0 +1,23 @@
+term,concept,family,note
+systeme d information,information systems,ISBI,ESI singular form (9 modules)
+processus de poisson,markov chains,STAT,ESI stochastic models (5 modules)
+recuit simule,metaheuristics,AIML,French for simulated annealing (4 modules)
+conduite de projet,project management,SE,ESI project courses (4 modules)
+chef de projet,project management,SE,ESI project courses (4 modules)
+applications web,web development,WEB,French/English web applications (4 modules)
+file d attente,queueing theory,STAT,ESI queueing + simulation module
+files d attente,queueing theory,STAT,plural form
+entrepots de donnees,data warehousing,DB,plural form (singular exists)
+memoire virtuelle,memory management,SYSARCH,French for virtual memory
+logique combinatoire,digital logic,ELEC,French combinational logic
+electronique numerique,digital logic,ELEC,French digital electronics
+services web,rest api,WEB,French web services
+micro services,microservices,DIST,spelling variant
+systeme de gestion de bases de donnees,databases,DB,singular form (plural exists)
+piles et files,stacks and queues,DSA,plural form
+architecture client serveur,client server,DIST,singular form (plural exists)
+theorie des langages,formal languages,THEORY,French formal language theory
+traitement automatique des langues,natural language processing,AIML,French NLP
+statistique descriptive,statistics,STAT,singular form (plural exists)
+series numeriques,calculus,MATH,French infinite series
+microprocesseur,computer architecture,SYSARCH,French microprocessor
