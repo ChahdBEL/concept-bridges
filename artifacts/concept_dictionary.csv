@@ -1,28 +1,28 @@
 concept,family,synonyms
 object oriented programming,PROG,oop;object-oriented;object oriented;poo;programmation orientee objet;object oriented languages
-inheritance,PROG,polymorphism;polymorphisme;heritage;abstract classes
+inheritance,PROG,polymorphism;polymorphisme;abstract classes;heritage simple;heritage multiple
 encapsulation,PROG,classes and objects;classes et objets
 python,PROG,python programming
 java,PROG,java programming
 c programming,PROG,c language;langage c;c programming language
 cplusplus,PROG,cpp;c plus plus
 csharp,PROG,c sharp;dotnet;.net framework
-programming fundamentals,PROG,introduction to programming;programming concepts;programmation;problem solving with programming;fundamentals of programming
-programming languages,PROG,programming language;langage de programmation;langages de programmation;language design;paradigms
+programming fundamentals,PROG,introduction to programming;programming concepts;problem solving with programming;fundamentals of programming;data types;computer programming;initiation a la programmation
+programming languages,PROG,programming language;langage de programmation;langages de programmation;language design
 functional programming,PROG,programmation fonctionnelle;lisp;haskell;lambda calculus
 recursion,PROG,recursivity;recursivite;recursive algorithms
 pointers,PROG,pointeurs;dynamic memory allocation;allocation dynamique
 exception handling,PROG,gestion des exceptions
-control structures,PROG,structures de controle;loops;conditionals
+control structures,PROG,structures de controle;conditionals
 debugging,PROG,debuggers
 scripting,PROG,shell scripting;scripting languages
 logic programming,PROG,prolog
 algorithms,DSA,algorithm;algorithme;algorithmes;algorithmique;algorithm design
 data structures,DSA,structures de donnees;abstract data types;adt
-sorting,DSA,sorting algorithms;quicksort;mergesort;tri;algorithmes de tri
+sorting,DSA,sorting algorithms;quicksort;mergesort;algorithmes de tri
 searching,DSA,binary search;search algorithms basic;recherche dichotomique
 linked lists,DSA,linked list;liste chainee;listes chainees
-stacks and queues,DSA,stacks;queues;queue;pile et file
+stacks and queues,DSA,stacks;queues;queue;pile et file;piles et files
 trees,DSA,binary tree;binary search tree;binary trees;arbre;arbres;avl;heap;heaps;b trees
 hash tables,DSA,hashing;hash table;table de hachage
 dynamic programming,DSA,programmation dynamique
@@ -35,47 +35,47 @@ string algorithms,DSA,string matching;pattern matching
 graph theory,DISC,graphs;graphe;graphes;theorie des graphes;graph;eulerian;hamiltonian;graph coloring
 combinatorics,DISC,combinatoire;permutations;combinations;counting techniques;enumeration
 discrete mathematics,DISC,discrete math;discrete structures;mathematiques discretes;structures discretes
-propositional logic,DISC,predicate logic;boolean algebra;logique;algebre de boole;logique propositionnelle;first order logic;logique des predicats;mathematical logic
+propositional logic,DISC,predicate logic;boolean algebra;algebre de boole;logique propositionnelle;first order logic;logique des predicats;mathematical logic;logique mathematique
 set theory,DISC,theorie des ensembles;sets and functions
-mathematical induction,DISC,proof techniques;proofs;demonstration;raisonnement par recurrence;induction;methods of proof
+mathematical induction,DISC,proof techniques;proofs;raisonnement par recurrence;methods of proof;proof by induction
 number theory,DISC,modular arithmetic;prime numbers;arithmetique;congruences
 recurrence relations,DISC,recurrences;relations de recurrence
 automata theory,THEORY,automata;finite automata;automates;automate;finite state machines;theorie des automates;state machines
-formal languages,THEORY,langages formels;regular expressions;expressions regulieres;context free grammars;grammars;grammaire;langages et grammaires;regular languages;context-free
+formal languages,THEORY,langages formels;regular expressions;expressions regulieres;context free grammars;grammars;langages et grammaires;regular languages;context-free;theorie des langages
 compilers,THEORY,compiler;compilation;compilateur;lexical analysis;parsing;syntax analysis;analyse syntaxique;analyse lexicale;code generation;compiler design
 computability,THEORY,turing machine;turing machines;machine de turing;decidability;calculabilite;undecidability
-computational complexity,THEORY,complexity classes;complexite des problemes;np completeness;np complete;np hard;np-complete;p vs np;complexite
+computational complexity,THEORY,complexity classes;complexite des problemes;np completeness;np complete;np hard;np-complete;p vs np
 formal methods,THEORY,formal verification;model checking;methodes formelles;formal specification;program verification
-databases,DB,database;database systems;base de donnees;bases de donnees;dbms;sgbd;database management;database management systems;systemes de gestion de bases de donnees
+databases,DB,database;database systems;base de donnees;bases de donnees;dbms;sgbd;database management;database management systems;systemes de gestion de bases de donnees;systeme de gestion de bases de donnees
 sql,DB,structured query language;sql queries;requetes sql;pl sql;plsql
 relational model,DB,relational database;relational databases;relational algebra;modele relationnel;algebre relationnelle;relational calculus;tuple relational calculus
 entity relationship,DB,er model;er diagram;er diagrams;modele entite association;entity-relationship;merise;conceptual modeling;eer
-normalization,DB,normal forms;normalisation;forme normale;formes normales;functional dependencies;dependances fonctionnelles;boyce codd
-transaction processing,DB,acid;concurrency control;transaction management;gestion des transactions;serializability;transactions processing
+normalization,DB,normal forms;forme normale;formes normales;functional dependencies;dependances fonctionnelles;boyce codd;normalisation des relations
+transaction processing,DB,concurrency control;transaction management;gestion des transactions;serializability;transactions processing
 nosql,DB,mongodb;key value store;document database;graph databases;neo4j;cassandra;nosql databases;redis
 query optimization,DB,indexing;indexes;b tree index;optimisation de requetes;query processing;query evaluation;storage structures;file organization
-data warehousing,DB,data warehouse;data warehouses;olap;etl;entrepot de donnees;datawarehouse;data marts;multidimensional;star schema
+data warehousing,DB,data warehouse;data warehouses;olap;etl;entrepot de donnees;datawarehouse;data marts;multidimensional;star schema;entrepots de donnees
 big data,DB,donnees massives;big data analytics;data lakes;big data technologies;data engineering
 database design,DB,conception de bases de donnees;data modeling;schema design;logical design;physical design
 distributed databases,DB,bases de donnees reparties;parallel databases;replication of data
 information retrieval,DB,recherche d information;search engines;text retrieval;indexing of documents;vector space model
 data management,DB,gestion des donnees;data governance;data quality;master data
 data integration,DB,data cleaning;data cleansing;data preparation;integration de donnees;data wrangling
-machine learning,AIML,apprentissage automatique;apprentissage;statistical learning;learning algorithms;ml
+machine learning,AIML,apprentissage automatique;statistical learning;learning algorithms;ml
 data mining,AIML,fouille de donnees;knowledge discovery;extraction de connaissances;kdd;web mining;text mining;fouille de textes;data mining techniques
-artificial intelligence,AIML,intelligence artificielle;ai;intelligent systems;systemes intelligents
+artificial intelligence,AIML,intelligence artificielle;intelligent systems;systemes intelligents
 neural networks,AIML,neural network;deep learning;reseaux de neurones;apprentissage profond;convolutional;backpropagation;perceptron;cnn;lstm
-classification,AIML,supervised learning;apprentissage supervise;classifiers;naive bayes;support vector machines;svm;k nearest neighbors;knn
+supervised classification,AIML,supervised learning;apprentissage supervise;classifiers;naive bayes;support vector machines;svm;k nearest neighbors;knn;classification algorithms;classification models;classification supervisee
 clustering,AIML,unsupervised learning;apprentissage non supervise;k means;cluster analysis;hierarchical clustering;classification non supervisee
 regression,AIML,linear regression;regression lineaire;logistic regression;predictive modeling;prediction models;regression analysis
 decision trees,AIML,arbres de decision;random forest;random forests;ensemble methods;boosting;bagging
 association rules,AIML,frequent itemsets;apriori;regles d association;frequent patterns;market basket;pattern mining
 reinforcement learning,AIML,apprentissage par renforcement;markov decision processes;q learning;mdp
-natural language processing,AIML,nlp;traitement du langage naturel;language models;computational linguistics;speech recognition;sentiment analysis;machine translation;linguistique computationnelle
+natural language processing,AIML,nlp;traitement du langage naturel;language models;computational linguistics;speech recognition;sentiment analysis;machine translation;linguistique computationnelle;traitement automatique des langues
 computer vision,AIML,vision par ordinateur;image recognition;object detection;vision artificielle;pattern recognition;reconnaissance de formes
 knowledge representation,AIML,knowledge based systems;representation des connaissances;ontology;ontologies;semantic web;rdf;expert systems;systemes experts;knowledge graphs;description logic;inference engines
 heuristic search,AIML,a star;game playing;constraint satisfaction;search strategies;adversarial search;recherche heuristique;informed search;uninformed search
-metaheuristics,AIML,genetic algorithms;algorithmes genetiques;evolutionary computation;swarm intelligence;simulated annealing;particle swarm;ant colony;evolutionary algorithms;optimisation heuristique
+metaheuristics,AIML,genetic algorithms;algorithmes genetiques;evolutionary computation;swarm intelligence;simulated annealing;particle swarm;ant colony;evolutionary algorithms;optimisation heuristique;recuit simule
 recommender systems,AIML,recommendation systems;systemes de recommandation;collaborative filtering;recommendation engines
 data science,AIML,data analytics;data analysis;analyse de donnees;science des donnees;exploratory data analysis;analytics;predictive analytics
 feature engineering,AIML,feature selection;dimensionality reduction;pca;principal component analysis;data preprocessing;preprocessing;feature extraction;selection de caracteristiques
@@ -84,49 +84,49 @@ social network analysis,AIML,social networks;reseaux sociaux;network analysis;li
 anomaly detection,AIML,outlier detection;fraud detection;detection d anomalies
 model evaluation,AIML,cross validation;overfitting;confusion matrix;evaluation metrics;bias variance
 probability,STAT,probabilities;probabilites;probability theory;theorie des probabilites;conditional probability;combinatorial probability
-statistics,STAT,statistical methods;statistiques;statistique;descriptive statistics;statistical analysis;inferential statistics;statistiques descriptives;statistical inference
+statistics,STAT,statistical methods;statistiques;statistique;descriptive statistics;statistical analysis;inferential statistics;statistiques descriptives;statistical inference;statistical software;statistical techniques;experimental design;statistique descriptive
 random variables,STAT,variables aleatoires;probability distributions;distribution functions;variance;normal distribution
 hypothesis testing,STAT,confidence intervals;tests d hypotheses;tests statistiques;significance tests;p value;t test
 bayesian inference,STAT,bayes theorem;bayesian;bayesian networks;reseaux bayesiens;bayesian statistics
-markov chains,STAT,markov;stochastic processes;chaines de markov;processus stochastiques;random processes;markov processes
-queueing theory,STAT,queuing theory;queueing models;queuing models;theorie des files d attente
+markov chains,STAT,markov;stochastic processes;chaines de markov;processus stochastiques;random processes;markov processes;processus de poisson
+queueing theory,STAT,queuing theory;queueing models;queuing models;theorie des files d attente;file d attente;files d attente
 multivariate statistics,STAT,anova;analysis of variance;design of experiments;multivariate analysis;analyse multivariee;correlation analysis
 time series,STAT,series temporelles;forecasting;time series analysis;arima
 simulation,STAT,monte carlo;discrete event simulation;simulation modeling;modelisation et simulation;simulation methods
-calculus,MATH,differential calculus;integral calculus;analyse mathematique;limits and continuity;infinite series;taylor series;techniques of integration;differentiation;calcul differentiel;calcul integral
-linear algebra,MATH,matrices;matrix;algebre lineaire;vector spaces;vectors;eigenvalues;eigenvectors;determinants;matrix algebra;linear transformations;espaces vectoriels
-differential equations,MATH,equations differentielles;ordinary differential equations;partial differential equations;pde;ode
-numerical methods,MATH,numerical analysis;analyse numerique;interpolation;numerical integration;numerical solutions;root finding;methodes numeriques;scientific computing;computational methods
+calculus,MATH,differential calculus;integral calculus;analyse mathematique;limits and continuity;infinite series;taylor series;techniques of integration;differentiation;calcul differentiel;calcul integral;series numeriques
+linear algebra,MATH,matrices;matrix;algebre lineaire;vector spaces;eigenvalues;eigenvectors;determinants;matrix algebra;linear transformations;espaces vectoriels;linear equations;systems of linear equations
+differential equations,MATH,equations differentielles;ordinary differential equations;partial differential equations;pde;ode;boundary value;initial value problems
+numerical methods,MATH,numerical analysis;analyse numerique;interpolation;numerical integration;numerical solutions;root finding;methodes numeriques;scientific computing;computational methods;finite difference;numerical solution;numerical differentiation
 optimization,MATH,optimisation;linear programming;programmation lineaire;recherche operationnelle;operations research;convex optimization;nonlinear programming;integer programming;mathematical programming;constrained optimization
 multivariable calculus,MATH,vector calculus;partial derivatives;multiple integrals;calcul vectoriel
 complex analysis,MATH,complex numbers;complex variables;nombres complexes;analytic functions
 fourier series,MATH,laplace transform;transformee de laplace;integral transforms;z transform
-computer networks,NET,computer networking;networking;network protocols;reseaux informatiques;reseau informatique;reseaux;network architecture;network design;network layers;osi model;protocol stack;network programming
+computer networks,NET,computer networking;networking;network protocols;reseaux informatiques;reseau informatique;reseaux;network architecture;network design;network layers;osi model;protocol stack;network programming;medium access;packet switching;circuit switching
 tcp ip,NET,tcp;ip addressing;internet protocol;ip protocol;transport layer;udp;internet protocols
-routing,NET,routing protocols;routage;routing algorithms;switching;commutation
+routing,NET,routing protocols;routage;routing algorithms;commutation
 wireless networks,NET,wireless communication;mobile networks;reseaux sans fil;wifi;5g;lte;cellular networks;wireless sensor networks;mobile computing;ad hoc networks;manet
 internet of things,NET,iot;objets connectes;internet des objets;smart devices
 software defined networking,NET,sdn;network virtualization
 lan,NET,wan;ethernet;local area networks;wide area networks;reseaux locaux;network administration;network management;network services;network performance;lan wan
-telecommunications,NET,telecommunication;communication systems;data communications;digital communications;analog communications;modulation;systemes de communication;communication networks;optical communications;fiber optics
+telecommunications,NET,telecommunication;communication systems;data communications;digital communications;analog communications;modulation;systemes de communication;communication networks;optical communications;fiber optics;multiple access;data communication
 operating systems,SYSARCH,operating system;systeme d exploitation;systemes d exploitation;os concepts;os design
 process scheduling,SYSARCH,process management;cpu scheduling;ordonnancement;gestion des processus;scheduling algorithms
-memory management,SYSARCH,virtual memory;paging;gestion de la memoire;segmentation;memory hierarchy
+memory management,SYSARCH,virtual memory;paging;gestion de la memoire;memory hierarchy;memoire virtuelle
 file systems,SYSARCH,systeme de fichiers;systemes de fichiers;storage systems;disk scheduling
 concurrency,SYSARCH,threads;multithreading;synchronization;deadlock;semaphores;mutex;interblocage;synchronisation;race conditions;concurrent programming;programmation concurrente
-computer architecture,SYSARCH,architecture des ordinateurs;processor design;microprocessor;microprocessors;instruction set;pipelining;cache memory;memoire cache;cpu design;computer organization;organisation des ordinateurs;memory systems;parallel architectures;risc
-assembly language,SYSARCH,assembly;assembleur;machine language;low level programming
+computer architecture,SYSARCH,architecture des ordinateurs;processor design;microprocessor;microprocessors;instruction set;pipelining;cache memory;memoire cache;cpu design;computer organization;organisation des ordinateurs;memory systems;parallel architectures;risc;floating point;microprocesseur
+assembly language,SYSARCH,assembleur;machine language;low level programming;assembly programming
 embedded systems,SYSARCH,systemes embarques;real time systems;real-time systems;temps reel;embedded software;systemes temps reel;embedded programming
-linux,SYSARCH,unix;system programming;systems programming;kernel;linux administration;unix shell;command line
+linux,SYSARCH,unix;system programming;systems programming;linux administration;unix shell;command line;linux kernel
 virtualization,SYSARCH,virtual machines;virtualisation;hypervisor;machines virtuelles
 distributed systems,DIST,distributed computing;systemes repartis;systemes distribues;systeme reparti;distributed applications;distributed algorithms;distributed architectures;distributed processing;applications reparties
 parallel computing,DIST,parallel programming;parallel processing;parallelisme;calcul parallele;gpu;high performance computing;hpc;multicore;gpu programming;cuda;openmp;parallel algorithms;programmation parallele
 cloud computing,DIST,cloud;informatique en nuage;infrastructure as a service;cloud services;cloud platforms;iaas;saas;cloud infrastructure
-mapreduce,DIST,hadoop;spark;apache spark;distributed data processing;stream processing
+mapreduce,DIST,hadoop;apache spark;distributed data processing;stream processing
 consensus,DIST,paxos;raft;replication;fault tolerance;tolerance aux pannes;distributed consensus;byzantine;replicated systems;consistency models
 blockchain,DIST,distributed ledger;smart contracts;cryptocurrency;cryptocurrencies;bitcoin
-client server,DIST,client-server;middleware;remote procedure call;rpc;message passing;mpi;message queues;rmi;corba;architectures client serveur
-microservices,DIST,service oriented architecture;soa;containers;docker;kubernetes;serverless
+client server,DIST,client-server;middleware;remote procedure call;rpc;message passing;mpi;message queues;rmi;corba;architectures client serveur;architecture client serveur
+microservices,DIST,service oriented architecture;soa;containers;docker;kubernetes;serverless;micro services
 peer to peer,DIST,p2p;distributed hash tables
 scalability,DIST,load balancing;grid computing;high availability;scalable systems;scalable architectures
 cryptography,SEC,encryption;cryptographie;chiffrement;public key;rsa;symmetric encryption;hash functions;digital signatures;signature numerique;cryptographic protocols;cryptanalysis;aes;public key cryptography;cryptographic algorithms
@@ -143,32 +143,32 @@ software testing,SE,unit testing;test driven development;tests logiciels;verific
 requirements engineering,SE,software requirements;requirements analysis;analyse des besoins;ingenierie des exigences;requirements elicitation;requirements specification;specification des besoins
 design patterns,SE,patrons de conception;software architecture;architecture logicielle;mvc;architectural patterns;software design patterns
 version control,SE,git;configuration management;gestion de configuration;devops;continuous integration;continuous delivery;ci cd;github
-project management,SE,gestion de projet;software project management;project planning;risk management;project scheduling
+project management,SE,gestion de projet;software project management;project planning;risk management;project scheduling;conduite de projet;chef de projet
 software maintenance,SE,refactoring;software quality;software metrics;software evolution;legacy systems;code quality
-web development,WEB,web programming;web applications;web technologies;developpement web;html;css;javascript;php;node js;nodejs;react;angular;web design;front end;back end;full stack;web pages;web programming languages
-rest api,WEB,restful;api;apis;web services;http;web server;client side;server side;web api;rest apis
+web development,WEB,web programming;web applications;web technologies;developpement web;html;css;javascript;php;node js;nodejs;web design;front end;back end;full stack;web pages;web programming languages;applications web;angularjs;angular framework
+rest api,WEB,restful;api;apis;web services;http;web server;client side;server side;web api;rest apis;services web
 mobile applications,WEB,mobile application;mobile development;android;ios;developpement mobile;applications mobiles;mobile app;mobile programming;smartphone
 xml,WEB,json;ajax;web frameworks;xslt;web standards
-digital logic,ELEC,logic gates;digital circuits;combinational circuits;sequential circuits;flip flops;circuits logiques;logique numerique;vhdl;verilog;fpga;vlsi;digital design;logic design;hardware description languages;digital electronics
-electronics,ELEC,analog circuits;circuit analysis;electronic circuits;semiconductors;transistors;amplifiers;operational amplifiers;electronique;circuits electriques;electric circuits;analog electronics;diodes;electrical circuits
-signal processing,ELEC,digital signal processing;dsp;fourier transform;fft;digital filters;filter design;signals and systems;traitement du signal;transformee de fourier;spectral analysis;sampling theorem;discrete time signals
-image processing,ELEC,traitement d images;image analysis;image enhancement;image segmentation;digital image processing
-control systems,ELEC,control theory;feedback control;automatique;systemes asservis;pid;pid control;control engineering;automatic control;state space;stability analysis
-microcontrollers,ELEC,microcontroller;arduino;sensors;actuators;capteurs;microcontroleur;raspberry pi;mechatronics;instrumentation;sensor networks
+digital logic,ELEC,logic gates;digital circuits;combinational circuits;sequential circuits;flip flops;circuits logiques;logique numerique;vhdl;verilog;fpga;vlsi;digital design;logic design;hardware description languages;digital electronics;programmable logic;digital systems;logique combinatoire;electronique numerique
+electronics,ELEC,analog circuits;circuit analysis;electronic circuits;semiconductors;transistors;amplifiers;operational amplifiers;electronique;circuits electriques;electric circuits;analog electronics;diodes;electrical circuits;integrated circuits;circuit design
+signal processing,ELEC,digital signal processing;dsp;fourier transform;fft;digital filters;filter design;signals and systems;traitement du signal;transformee de fourier;spectral analysis;sampling theorem;discrete time signals;signals systems;digital signal;frequency domain;discrete time;continuous time
+image processing,ELEC,traitement d images;image analysis;image enhancement;image segmentation;digital image processing;digital image
+control systems,ELEC,control theory;feedback control;systemes asservis;pid;pid control;control engineering;automatic control;state space;stability analysis;transfer functions;closed loop;controller design;frequency response;process control
+microcontrollers,ELEC,microcontroller;arduino;sensors;actuators;capteurs;microcontroleur;raspberry pi;mechatronics;sensor networks;data acquisition
 robotics,ELEC,robots;robotique;robot kinematics;mobile robots;autonomous systems;autonomous vehicles;motion planning
-electromagnetics,ELEC,electromagnetic fields;antennas;microwave;waves;radar;rf;microwave engineering;electromagnetic theory
-power systems,POWER,electric power;power generation;transmission lines;power grids;smart grid;power distribution;power system analysis;reseaux electriques
-electric machines,POWER,electrical machines;motors;transformers;generators;machines electriques;ac machines;dc machines;induction motors
+electromagnetics,ELEC,electromagnetic fields;antennas;microwave;radar;rf;microwave engineering;electromagnetic theory;electromagnetic waves
+power systems,POWER,electric power;power generation;transmission lines;power grids;smart grid;power distribution;power system analysis;reseaux electriques;power plants
+electric machines,POWER,electrical machines;motors;transformers;generators;machines electriques;ac machines;dc machines;induction motors;single phase
 power electronics,POWER,converters;inverters;electronique de puissance;rectifiers;switching converters;motor drives
-renewable energy,POWER,solar energy;wind energy;photovoltaic;energies renouvelables;energy systems;energy conversion;sustainable energy;solar cells;energy storage
-thermodynamics,MECH,thermodynamique;heat engines;entropy;thermal systems;energy and thermodynamics
-fluid mechanics,MECH,mecanique des fluides;fluid dynamics;hydraulics;fluid flow;computational fluid dynamics;cfd;pipe flow
+renewable energy,POWER,solar energy;wind energy;photovoltaic;energies renouvelables;energy systems;energy conversion;sustainable energy;solar cells;energy storage;fuel cells;energy efficiency
+thermodynamics,MECH,thermodynamique;heat engines;entropy;thermal systems;energy and thermodynamics;air conditioning;vapor compression
+fluid mechanics,MECH,mecanique des fluides;fluid dynamics;hydraulics;fluid flow;computational fluid dynamics;cfd;pipe flow;boundary layer;bernoulli equation
 heat transfer,MECH,transfert de chaleur;conduction;convection;heat exchangers;thermal analysis
-statics and dynamics,MECH,statics;mecanique;mechanics of materials;strength of materials;resistance des materiaux;rigid bodies;kinematics;vibrations;engineering mechanics
+statics and dynamics,MECH,statics;mecanique;mechanics of materials;strength of materials;resistance des materiaux;rigid bodies;kinematics;vibrations;engineering mechanics;stress and strain;rigid body;angular momentum
 materials science,MECH,materiaux;engineering materials;metallurgy;polymers;composite materials;material properties
 structural analysis,MECH,structural engineering;finite element;finite element method;fem;structural design;reinforced concrete;steel structures
-manufacturing,MECH,cad;cam;cad cam;computer aided design;machining;manufacturing processes;fabrication;3d printing;additive manufacturing;industrial engineering
-physics,PHYS,general physics;classical mechanics;mecanique classique;modern physics;physique
+manufacturing,MECH,cad;cam;cad cam;computer aided design;machining;manufacturing processes;3d printing;additive manufacturing;industrial engineering;quality control
+physics,PHYS,general physics;classical mechanics;mecanique classique;modern physics;physique generale
 quantum mechanics,PHYS,quantum physics;quantum;mecanique quantique;quantum computing;quantum information
 optics,PHYS,photonics;lasers;optical systems;optique;optoelectronics
 computer graphics,GRAPHICS_HCI,graphics;rendering;ray tracing;opengl;infographie;3d modeling;animation;graphics programming;image synthesis;computer animation;3d graphics;modelisation 3d
@@ -176,11 +176,13 @@ game development,GRAPHICS_HCI,game design;game programming;serious games;jeux vi
 virtual reality,GRAPHICS_HCI,augmented reality;realite virtuelle;realite augmentee;immersive;mixed reality
 human computer interaction,GRAPHICS_HCI,hci;user interface;user interfaces;user interface design;usability;ux;user experience;interaction homme machine;ergonomie;interface design;interaction design;user centered design
 information visualization,GRAPHICS_HCI,data visualization;visualisation de donnees;visual analytics;visualization techniques;scientific visualization
-multimedia,GRAPHICS_HCI,video processing;audio processing;compression;image compression;multimedia systems;multimedia applications;video compression
-information systems,ISBI,systemes d information;enterprise systems;erp;management information systems;enterprise resource planning;information system;is development;systemes d information de gestion;organizational information systems
+multimedia,GRAPHICS_HCI,video processing;audio processing;image compression;multimedia systems;multimedia applications;video compression
+information systems,ISBI,systemes d information;enterprise systems;erp;management information systems;enterprise resource planning;information system;is development;systemes d information de gestion;organizational information systems;systeme d information
 business intelligence,ISBI,decision support systems;systemes d aide a la decision;decision support;dashboards;business analytics;informatique decisionnelle;performance management
 systems analysis and design,ISBI,analyse et conception;systems analysis;systems design;conception des systemes d information;information systems analysis;system development
 business process,ISBI,process modeling;bpmn;workflow;business process management;bpm;process improvement;business processes;gestion des processus metier
 e commerce,ISBI,e business;electronic commerce;commerce electronique;online business;digital marketing;electronic business
 enterprise architecture,ISBI,it governance;digital transformation;it management;it strategy;it service management;itil
 knowledge management,ISBI,gestion des connaissances;organizational learning;knowledge sharing
+geographic information systems,ISBI,gis;remote sensing;spatial analysis;spatial data
+supply chain management,ISBI,supply chain;inventory management;operations management

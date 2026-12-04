@@ -13,7 +13,7 @@ Change a row ONLY if A, B and C agree. Then update this file AND `src/config.py`
 | 8 | Mining | Apriori, FP-Growth, H-Mine (mlxtend has NO Eclat), min_support grid 0.001/0.002/0.004/0.008, final 0.004, min_confidence 0.15, min_lift 1.5, max itemset length 3 |
 | 9 | Pair statistics | For every pair with >= 6 common courses: count, confidence both ways, lift, PMI, NPMI. Reported rule/pair needs >= 10 courses in the app |
 | 10 | Graph | Edges: NPMI >= 0.10 and count >= 8. Cost of an edge = 1 - NPMI. Bridge score = mean percentile of betweenness and participation coefficient (degree >= 3). **No community detection, no clustering of any kind** |
-| 11 | Why not rank by lift | On rare pairs lift explodes (a pair seen 6 times can have lift 80). Our own evaluation shows lift and NPMI alone are NOT better than random against prerequisite edges. We still report them (honest finding) |
+| 11 | Why not rank by lift | On rare pairs lift explodes (in our data a pair seen in 7 or fewer courses reaches lift about 121). Our own evaluation shows lift and NPMI alone are NOT better than random against prerequisite edges. We still report them (honest finding) |
 | 12 | Final link score and model selection | Score = mean percentile of (Adamic-Adar on the NPMI graph) and (co-occurrence count). Chosen by predeclared criteria: (1) highest mean lift-over-random at k=50 across held-out universities, (2) the worst held-out university must stay > 1.2, (3) interpretable, (4) fast enough for the app. The pipeline re-checks this each run |
 | 13 | Weak-supervision reference | A concept pair is "prerequisite-linked" if it appears on >= 3 cross-subject prerequisite edges (concept a in the prerequisite course, b in the course that requires it, or reverse) and >= 1.5x more often than chance. Prerequisites are NEVER used to build transactions or to train anything |
 | 14 | Metrics | precision@k for k = 10, 20, 50, 100; base rate = precision of a random pair of the same pool; lift_over_random = precision / base rate; bootstrap 95% CI (500 resamples); leave-one-university-out with labels from the held-out university only (>= 2 edges per pair) |
@@ -24,19 +24,23 @@ Change a row ONLY if A, B and C agree. Then update this file AND `src/config.py`
 | 19 | Licence | CC BY attribution in app sidebar, README, report. Course descriptions belong to the universities |
 | 20 | Dictionary governance | Any dictionary change: A edits, B reviews, line added to `docs/dictionary_changelog.md`, then `make run`. Ambiguous bare words are forbidden (see docs/DICTIONARY_GUIDE.md) |
 
-## Verified facts (from the run of 3 Dec 2026)
+## Verified facts (from the final run of 4 Dec 2026; every number comes from artifacts/model_card.json or results/*.csv)
 - Raw rows / universities: 51,858 / 13
 - After excluding universities without descriptions: 48,579; after the minimum-words filter: 46,634
 - After dedup on canonical code: 15,977; after dedup on same description: 15,038 courses, 11 universities
-- Courses kept as transactions (>= 2 concepts): 3,757   Concepts kept: 176
-- Pairs: 947; rules: 114
-- Prerequisite edges used: 2,055 (as reported in model_card.json)
-- Best method by leave-one-university-out: s_aa_count (k=50)
-- Positive pairs / pool size: 240 / about 582 (pool derived from the base rate 0.4124; confirm)
-- ESI check: 94 edges found by title matching; pool 201; 85 positives; s_link p@10 = 0.80 (lift 1.89, matched 1.16)
+- Courses kept as transactions (>= 2 concepts): 3,452 (23% of 15,038)   Concepts kept: 175
+- Gate set on 28 Nov (300 concepts, 5,000 usable courses): NOT MET. We report the real numbers and do not add generic words to reach it
+- Dictionary changes: round 1 (54 terms), round 2 (22 ESI French terms), round 3 and 3b (45 changes: ambiguous bare words removed, concept "classification" renamed "supervised classification"); see docs/dictionary_changelog.md
+- Pairs: 862; rules: 136
+- Prerequisite edges used: 1,963
+- Positive pairs / pool size (global check): 220 / 507
+- Best method by leave-one-university-out (k=50, 7 universities): s_aa_count, mean lift 1.96, worst university 1.64, frequency-matched lift 1.22 (raw count: 1.78, 1.52, 1.00)
+- Human rating of the top 60 cross-module links, one rater, scores hidden: 53% meaningful, 42% true but obvious, 5% wrong; example courses were weak evidence in 12 of 60 links. One rater, so no agreement can be measured
+- ESI check (indicative only): 94 edges found by title matching; pool 166; 67 positives; s_link precision@10 = 0.80 (lift 1.98, matched 1.15), precision@50 = 0.62 (lift 1.54, matched 1.16)
+- Download date and file sizes: NOT VERIFIED
 
-## Why some choices (read before the oral)
+## Why some choices (read before the presentation)
 - **Why deduplicate**: UAEU has 11 editions (58% of the rows). Without it, repeated courses inflate every count and the evaluation.
-- **Why a dictionary and not TF-IDF keyphrases**: the dictionary gives interpretable concepts, a clean module family (needed for "cross-module") and French support. The TF-IDF variant is kept as an ablation (docs/EXAMINER_QA.md #14).
+- **Why a dictionary and not TF-IDF keyphrases**: the dictionary gives interpretable concepts, a clean module family (needed for "cross-module") and French support. The TF-IDF variant is kept as an ablation (report/B_comparative_study.md, section 4.6).
 - **Why cross-subject prerequisite edges only**: inside one subject (Calculus I -> II) concepts overlap trivially and would make any method look good.
 - **Why two baselines that are hard to beat**: raw co-occurrence count is strong because frequent concepts appear on many prerequisite edges. We report it honestly.

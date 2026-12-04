@@ -9,14 +9,14 @@
     "final_courses": 15038,
     "final_institutions": 11
   },
-  "n_courses": 3492,
-  "n_concepts": 173,
+  "n_courses": 3452,
+  "n_concepts": 175,
   "n_institutions": 11,
-  "n_pairs": 877,
-  "n_rules": 138,
+  "n_pairs": 862,
+  "n_rules": 136,
   "best_method_by_louo": "s_aa_count",
   "method_used_in_app": "s_aa_count",
-  "prereq_edges_used": 1984,
+  "prereq_edges_used": 1963,
   "config": {
     "ALGORITHMS": [
       "apriori",

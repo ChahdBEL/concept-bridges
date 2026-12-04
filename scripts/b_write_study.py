@@ -182,7 +182,19 @@ if has_m:
         f"({'below 1 there, i.e. no gain over frequency in that university' if fm.min_lift_matched < 1 else 'above 1 everywhere'}), while raw count alone reaches {f2(cm_.mean_lift_matched)}.")
 add(f"- Evidence comes from {nuni} held-out universities; two universities with partial prerequisite graphs are excluded from evaluation.")
 add(f"- Only {card['n_courses']} of {card['audit']['final_courses']} deduplicated courses ({100*card['n_courses']/card['audit']['final_courses']:.0f}%) have at least 2 dictionary concepts.")
-add(f"- Prerequisite labels are noisy ({card['prereq_edges_used']} edges used) and are a weak reference, not ground truth; [human rating result: x of 60 useful or obvious].")
+hr = RES / "human_rating_filled.csv"
+hr_txt = "human rating not available yet"
+if hr.exists():
+    h = pd.read_csv(hr)
+    rc = [c for c in ("rater_A", "rater_B", "rater_C") if h[c].notna().all()]
+    r1 = h[rc[0]].astype(int)
+    hr_txt = (f"human rating by {len(rc)} rater(s) ({rc[0]}), {len(h)} top links with scores hidden: "
+              f"{100 * (r1 == 2).mean():.0f}% meaningful, {100 * (r1 == 1).mean():.0f}% true but obvious, {100 * (r1 == 0).mean():.0f}% wrong")
+    if "course_evidence_ok" in h.columns:
+        hr_txt += f"; the example courses were weak evidence in {int((h.course_evidence_ok.astype(str).str.lower() == 'no').sum())} of {len(h)} links"
+    if len(rc) == 1:
+        hr_txt += " (one rater, so no agreement can be measured: indicative only)"
+add(f"- Prerequisite labels are noisy ({card['prereq_edges_used']} edges used) and are a weak reference, not ground truth; {hr_txt}.")
 add("- ESI prerequisites are free text, so the ESI part is a case study.\n")
 
 tabs = REP / "B_tables.md"

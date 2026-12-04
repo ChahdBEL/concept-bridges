@@ -124,3 +124,6 @@ One line per change: `date | who | what | why`.
 04 Dec | A | add 'classification algorithms' -> supervised classification (synonym) | keeps the ML meaning
 04 Dec | A | add 'classification models' -> supervised classification (synonym) | keeps the ML meaning
 04 Dec | A | add 'classification supervisee' -> supervised classification (synonym) | French
+
+04 Dec | A | remove 'physique' from physics | French physique matches couche physique in ESI modules
+04 Dec | A | add 'physique generale' -> physics (synonym) | keeps general physics modules

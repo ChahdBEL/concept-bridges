@@ -168,7 +168,7 @@ statics and dynamics,MECH,statics;mecanique;mechanics of materials;strength of m
 materials science,MECH,materiaux;engineering materials;metallurgy;polymers;composite materials;material properties
 structural analysis,MECH,structural engineering;finite element;finite element method;fem;structural design;reinforced concrete;steel structures
 manufacturing,MECH,cad;cam;cad cam;computer aided design;machining;manufacturing processes;3d printing;additive manufacturing;industrial engineering;quality control
-physics,PHYS,general physics;classical mechanics;mecanique classique;modern physics;physique
+physics,PHYS,general physics;classical mechanics;mecanique classique;modern physics;physique generale
 quantum mechanics,PHYS,quantum physics;quantum;mecanique quantique;quantum computing;quantum information
 optics,PHYS,photonics;lasers;optical systems;optique;optoelectronics
 computer graphics,GRAPHICS_HCI,graphics;rendering;ray tracing;opengl;infographie;3d modeling;animation;graphics programming;image synthesis;computer animation;3d graphics;modelisation 3d
