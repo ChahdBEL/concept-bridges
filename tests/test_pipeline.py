@@ -100,7 +100,7 @@ def test_graph_path_and_participation():
 def test_app_engine_on_committed_artifacts():
     from src.app_logic import Engine
     E = Engine()
-    res = E.analyze_text("This course covers relational databases, SQL, normalization and transaction processing.")
+    res = E.analyze_text("This course covers database systems, SQL, normalization and transaction processing.")
     assert len(res["known"]) >= 3
     sug = E.suggest(res["known"])
     assert len(sug) > 0 and sug.score.between(0, 1).all()

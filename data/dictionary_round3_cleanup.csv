@@ -1,0 +1,44 @@
+action,term,concept,new_concept,note
+remove,acid,transaction processing,,136 courses: chemistry "acid base"
+remove,waves,electromagnetics,,sound/mechanical waves
+remove,heritage,inheritance,,"cultural/arabic heritage (81 courses)"
+remove,demonstration,mathematical induction,,"classroom demonstrations (49 courses)"
+remove,segmentation,memory management,,market/image segmentation
+remove,switching,routing,,switching circuits
+remove,assembly,assembly language,,"assembly systems in construction"
+remove,instrumentation,microcontrollers,,chemical instrumentation
+remove,compression,multimedia,,"tension and compression (structures)"
+remove,induction,mathematical induction,,electromagnetic and other induction
+remove,ai,artificial intelligence,,"matches 'ais' and French 'ai'"
+remove,tri,sorting,,"matches 'tries'"
+remove,angular,web development,,angular momentum
+remove,vectors,linear algebra,,physics vectors
+remove,paradigms,programming languages,,"philosophy paradigms"
+remove,loops,control structures,,phase locked loops
+remove,kernel,linux,,kernel estimation
+remove,spark,mapreduce,,spark ignition engines
+remove,react,web development,,chemical react
+remove,fabrication,manufacturing,,architectural fabrication
+remove,grammaire,formal languages,,French grammar of languages (ESI English courses)
+remove,logique,propositional logic,,too generic in French
+remove,apprentissage,machine learning,,"apprentissage de la langue"
+remove,programmation,programming fundamentals,,"matches programmation lineaire"
+remove,complexite,computational complexity,,too generic in French
+remove,automatique,control systems,,"matches apprentissage automatique"
+remove,normalisation,normalization,,"French standardization"
+add,electromagnetic waves,electromagnetics,,replaces waves
+add,assembly programming,assembly language,,replaces assembly
+add,circuit switching,computer networks,,replaces switching
+add,proof by induction,mathematical induction,,replaces induction
+add,angularjs,web development,,replaces angular
+add,angular framework,web development,,replaces angular
+add,linux kernel,linux,,replaces kernel
+add,logique mathematique,propositional logic,,replaces logique
+add,initiation a la programmation,programming fundamentals,,replaces programmation
+add,heritage simple,inheritance,,replaces heritage
+add,heritage multiple,inheritance,,replaces heritage
+add,normalisation des relations,normalization,,replaces normalisation
+rename,,classification,supervised classification,"bare word matched 394 courses (biology classification)"
+add,classification algorithms,supervised classification,,keeps the ML meaning
+add,classification models,supervised classification,,keeps the ML meaning
+add,classification supervisee,supervised classification,,French

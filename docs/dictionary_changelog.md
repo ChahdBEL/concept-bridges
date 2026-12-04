@@ -80,3 +80,47 @@ One line per change: `date | who | what | why`.
 03 Dec | A | add 'statistique descriptive' -> statistics (new concept, family STAT) | matches 0 courses new for the concept
 03 Dec | A | add 'series numeriques' -> calculus (new concept, family MATH) | matches 0 courses new for the concept
 03 Dec | A | add 'microprocesseur' -> computer architecture (new concept, family SYSARCH) | matches 0 courses new for the concept
+
+04 Dec | A | remove 'acid' from transaction processing | 136 courses: chemistry "acid base"
+04 Dec | A | remove 'waves' from electromagnetics | sound/mechanical waves
+04 Dec | A | remove 'heritage' from inheritance | cultural/arabic heritage (81 courses)
+04 Dec | A | remove 'demonstration' from mathematical induction | classroom demonstrations (49 courses)
+04 Dec | A | remove 'segmentation' from memory management | market/image segmentation
+04 Dec | A | remove 'switching' from routing | switching circuits
+04 Dec | A | remove 'assembly' from assembly language | assembly systems in construction
+04 Dec | A | remove 'instrumentation' from microcontrollers | chemical instrumentation
+04 Dec | A | remove 'compression' from multimedia | tension and compression (structures)
+04 Dec | A | remove 'induction' from mathematical induction | electromagnetic and other induction
+04 Dec | A | remove 'ai' from artificial intelligence | matches 'ais' and French 'ai'
+04 Dec | A | remove 'tri' from sorting | matches 'tries'
+04 Dec | A | remove 'angular' from web development | angular momentum
+04 Dec | A | remove 'vectors' from linear algebra | physics vectors
+04 Dec | A | remove 'paradigms' from programming languages | philosophy paradigms
+04 Dec | A | remove 'loops' from control structures | phase locked loops
+04 Dec | A | remove 'kernel' from linux | kernel estimation
+04 Dec | A | remove 'spark' from mapreduce | spark ignition engines
+04 Dec | A | remove 'react' from web development | chemical react
+04 Dec | A | remove 'fabrication' from manufacturing | architectural fabrication
+04 Dec | A | remove 'grammaire' from formal languages | French grammar of languages (ESI English courses)
+04 Dec | A | remove 'logique' from propositional logic | too generic in French
+04 Dec | A | remove 'apprentissage' from machine learning | apprentissage de la langue
+04 Dec | A | remove 'programmation' from programming fundamentals | matches programmation lineaire
+04 Dec | A | remove 'complexite' from computational complexity | too generic in French
+04 Dec | A | remove 'automatique' from control systems | matches apprentissage automatique
+04 Dec | A | remove 'normalisation' from normalization | French standardization
+04 Dec | A | add 'electromagnetic waves' -> electromagnetics (synonym) | replaces waves
+04 Dec | A | add 'assembly programming' -> assembly language (synonym) | replaces assembly
+04 Dec | A | add 'circuit switching' -> computer networks (synonym) | replaces switching
+04 Dec | A | add 'proof by induction' -> mathematical induction (synonym) | replaces induction
+04 Dec | A | add 'angularjs' -> web development (synonym) | replaces angular
+04 Dec | A | add 'angular framework' -> web development (synonym) | replaces angular
+04 Dec | A | add 'linux kernel' -> linux (synonym) | replaces kernel
+04 Dec | A | add 'logique mathematique' -> propositional logic (synonym) | replaces logique
+04 Dec | A | add 'initiation a la programmation' -> programming fundamentals (synonym) | replaces programmation
+04 Dec | A | add 'heritage simple' -> inheritance (synonym) | replaces heritage
+04 Dec | A | add 'heritage multiple' -> inheritance (synonym) | replaces heritage
+04 Dec | A | add 'normalisation des relations' -> normalization (synonym) | replaces normalisation
+04 Dec | A | rename concept 'classification' -> 'supervised classification' | bare word matched 394 courses (biology classification)
+04 Dec | A | add 'classification algorithms' -> supervised classification (synonym) | keeps the ML meaning
+04 Dec | A | add 'classification models' -> supervised classification (synonym) | keeps the ML meaning
+04 Dec | A | add 'classification supervisee' -> supervised classification (synonym) | French
