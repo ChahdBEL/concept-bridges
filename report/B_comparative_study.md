@@ -3,7 +3,7 @@ _Every number comes from results/*.csv. Re-run after the dictionary freeze. Read
 
 ## 4.1 Algorithms: Apriori, FP-Growth, H-Mine
 The three algorithms return identical itemsets at every threshold (485 itemsets at min_support 0.004, 2534 at 0.001, 201 at 0.008). Only the runtime differs (mlxtend has no Eclat, so H-Mine is the third algorithm).
-At min_support 0.004 the runtimes are Apriori 0.197 s, FP-Growth 0.034 s and H-Mine 0.073 s on 3452 transactions x 175 concepts. All finish in well under a second, so speed does not decide the choice; the choice is made on the quality of the ranking (4.3). FP-Growth is used downstream.
+At min_support 0.004 the runtimes are Apriori 0.285 s, FP-Growth 0.061 s and H-Mine 0.054 s on 3452 transactions x 175 concepts. All finish in well under a second, so speed does not decide the choice; the choice is made on the quality of the ranking (4.3). FP-Growth is used downstream.
 
 ## 4.2 Thresholds and rules
 Lowering min_support multiplies the itemsets (2534 at 0.001 vs 201 at 0.008) but adds rarer, noisier patterns. The final setting (support 0.004, confidence 0.15, lift 1.5, itemsets of at most 3 concepts) keeps patterns that occur in at least 14 of 3452 courses and gives 136 cross-module rules. The notebook 03 sensitivity grid shows the number of rules moving from 16 (support 0.008, confidence 0.30) to 642 (support 0.002, confidence 0.10), so the thresholds control how many rules we show, not which strong rules exist.
@@ -15,7 +15,7 @@ Statistics are mined on the other universities and labels come only from the hel
 - lift alone: mean lift 1.03, worst university 0.67, frequency-matched lift 0.99 (worst 0.59).
 - NPMI alone: mean lift 1.26, worst university 0.92, frequency-matched lift 1.05 (worst 0.69).
 - confidence alone: mean lift 1.45, worst university 1.05, frequency-matched lift 1.16 (worst 0.81).
-- Adamic-Adar alone: mean lift 1.73, worst university 0.89, frequency-matched lift 1.30 (worst 0.62).
+- Adamic-Adar alone: mean lift 1.75, worst university 0.89, frequency-matched lift 1.32 (worst 0.62).
 - Adamic-Adar + count (final score): mean lift 1.96, worst university 1.64, frequency-matched lift 1.22 (worst 1.05).
 
 The best method by the predeclared criterion is **s_aa_count**. Lift and NPMI alone are close to random (mean 1.03 and 1.26): they reward rare pairs. Raw count is a strong baseline (mean 1.78); the final score improves on it by +0.18 in mean lift and +0.12 in the worst university: a moderate gain, not a large one.
@@ -62,7 +62,7 @@ On United Arab Emirates University (462 early-edition and 588 late-edition cours
 - Against the frequency-matched baseline the advantage is smaller: the final score reaches 1.22 on average and 1.05 in the worst university (above 1 everywhere), while raw count alone reaches 1.00.
 - Evidence comes from 7 held-out universities; two universities with partial prerequisite graphs are excluded from evaluation.
 - Only 3452 of 15038 deduplicated courses (23%) have at least 2 dictionary concepts.
-- Prerequisite labels are noisy (1963 edges used) and are a weak reference, not ground truth; human rating by 1 rater(s) (rater_A), 60 top links with scores hidden: 53% meaningful, 42% true but obvious, 5% wrong (one rater, so no agreement can be measured: indicative only).
+- Prerequisite labels are noisy (1963 edges used) and are a weak reference, not ground truth; human rating by 1 rater(s) (rater_A), 60 top links with scores hidden: 53% meaningful, 42% true but obvious, 5% wrong; the example courses were weak evidence in 12 of 60 links (one rater, so no agreement can be measured: indicative only).
 - ESI prerequisites are free text, so the ESI part is a case study.
 
 ---

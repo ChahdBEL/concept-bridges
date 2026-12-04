@@ -2,7 +2,7 @@
 
 1. Support of a concept is the share of courses whose description contains it: count(concept) / number of courses.
 2. Support of a pair is the share of courses that contain both concepts, for example 10 courses out of 1,000 gives 0.01.
-3. Confidence of A -> B is supp(A, B) / supp(A): of the courses that teach A, the share that also teach B. It is not symmetric because the denominator changes: conf(databases -> database design) = XX but conf(database design -> databases) = YY. (Fill XX and YY from artifacts/pairs.csv, columns conf_a_to_b and conf_b_to_a.)
+3. Confidence of A -> B is supp(A, B) / supp(A): of the courses that teach A, the share that also teach B. It is not symmetric because the denominator changes: conf(databases -> database design) = 0.25 but conf(database design -> databases) = 0.74. (values from artifacts/pairs.csv)
 4. Lift above 1 means A and B appear together more often than if they were independent; lift equal to 1 means no association (example: lift 5 = five times more than chance).
 5. Lift is dangerous for rare pairs because a pair seen in only 7 or fewer courses can reach a huge lift (about 121 in our data) from pure noise, so we never rank by lift alone.
 6. PMI measures how much more likely two concepts are together than separately, on a log scale; NPMI divides it by -log p(A, B) so the value always lies in [-1, 1] and rare pairs are no longer rewarded.
