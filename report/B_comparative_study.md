@@ -46,7 +46,7 @@ The TF-IDF variant yields 300 concepts but only 418 pairs and an evaluation pool
 ## 4.7 Hub check and the specificity variant
 We tested a variant that penalises very common concepts (s_aa_count_spec): mean lift 1.81, worst 1.33 vs 1.96 and 1.64 for s_aa_count. Decision: **rejected** (it does not beat the current score under the predeclared criteria).
 In the global check it is comparable or better (precision 0.80 vs 0.78), but the leave-one-university-out result is the selection criterion.
-The suggestion step still proposes widely taught concepts for some inputs (for example algorithms -> machine learning, neural networks): raising the minimum lift or course count did not remove them and made distributed systems return 'low evidence'. We report this as a limitation: the association exists in the course descriptions.
+The suggestion step still proposes widely taught concepts for some inputs (for example algorithms -> machine learning, neural networks). We report this as a limitation: the association exists in the course descriptions.
 
 ## 4.8 Model selection (criteria declared in advance, DECISIONS #12)
 1. Highest mean lift at k = 50 across held-out universities: **s_aa_count** (1.96).

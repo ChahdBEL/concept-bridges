@@ -153,8 +153,7 @@ if "s_aa_count_spec" in k50.index:
     if "s_aa_count_spec" in g50.index and "s_aa_count" in g50.index:
         add(f"In the global check it is {'comparable or better' if g50.loc['s_aa_count_spec'].precision >= g50.loc['s_aa_count'].precision else 'weaker'} "
             f"(precision {g50.loc['s_aa_count_spec'].precision:.2f} vs {g50.loc['s_aa_count'].precision:.2f}), but the leave-one-university-out result is the selection criterion.")
-add("The suggestion step still proposes widely taught concepts for some inputs (for example algorithms -> machine learning, neural networks): "
-    "raising the minimum lift or course count did not remove them and made distributed systems return 'low evidence'. "
+add("The suggestion step still proposes widely taught concepts for some inputs (for example algorithms -> machine learning, neural networks). "
     "We report this as a limitation: the association exists in the course descriptions.\n")
 
 # ---- 4.8 model selection
