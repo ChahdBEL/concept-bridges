@@ -73,16 +73,16 @@ if page == "Home":
 **How it works**
 1. Course descriptions are cleaned and converted to a set of concepts (a *transaction*).
 2. Frequent itemsets and association rules (support, confidence, lift) find concepts that appear together across modules.
-3. A concept graph (PMI weights) gives bridge concepts, link-prediction scores and learning paths.
+3. A concept graph (PMI weights) gives bridge concepts, link scores and learning paths.
 4. Real prerequisite edges are used **only as a weak reference** to check the ranking - nothing is trained on them.
 
-Use the menu on the left: **Analyze a course** (new description -> predicted links) or **My modules** (student view).
+Use the menu on the left: **Analyze a course** (new description -> suggested links) or **My modules** (student view).
 """)
 
 # ------------------------------------------------------------------ ANALYZE
 elif page == "Analyze a course":
     st.title("Analyze a new course description")
-    st.caption("English or French. The app extracts the concepts, then applies the mined associations to predict "
+    st.caption("English or French. The app extracts the concepts, then applies the mined associations to suggest "
                "concepts from OTHER modules that are usually linked to them.")
     ex = st.selectbox("Try an example or write your own", ["(my own text)"] + list(EXAMPLES))
     default = EXAMPLES.get(ex, "")
