@@ -1,5 +1,7 @@
 # Concept Bridges
 
+**Live app:** https://concept-bridges.streamlit.app/
+
 Cross-module concept discovery for interdisciplinary learning paths, using association rules and a concept graph.
 
 Students learn concepts module by module and rarely see how they connect. This project mines which concepts are taught together across thousands of real course descriptions (11 universities), checks the ranking against real prerequisite relations (as a weak reference only, never as training labels), and provides a web app that applies the mined associations to a new course description (English or French), to the modules a student follows, or to any pair of modules to explain how they relate.
@@ -73,7 +75,7 @@ Module sheets differ in quality, the French dictionary coverage is smaller than 
 
 ## Deployment
 
-The app only reads `artifacts/`, `results/` and the two data files above, so raw data is not needed online. On Streamlit Community Cloud, select the repository, set the main file to `app/app.py` and use Python 3.11 or 3.12; `requirements.txt` is picked up from the repository root.
+The app is deployed at https://concept-bridges.streamlit.app/. It only reads `artifacts/`, `results/` and the two data files above, so raw data is not needed online. On Streamlit Community Cloud, select the repository, set the main file to `app/app.py` and use Python 3.11 or 3.12; `requirements.txt` is picked up from the repository root.
 
 ## Licence and data
 
