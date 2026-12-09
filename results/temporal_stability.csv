@@ -1,0 +1,2 @@
+institution,n_early,n_late,pairs_in_both,spearman_npmi,topk_jaccard,k
+United Arab Emirates University,465,583,85,0.873653352886939,0.25,30

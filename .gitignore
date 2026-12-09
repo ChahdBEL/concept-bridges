@@ -1,0 +1,9 @@
+# raw data is not committed (size and licence): see the Data section of README.md
+data/raw/*
+data/esi/raw/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env

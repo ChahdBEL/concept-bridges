@@ -1,0 +1,1045 @@
+{
+ "version": 1,
+ "note": "Expert notes written from standard computer-science knowledge (no web source copied). Each entry matches two groups of concepts (a, b) in either direction. Add an entry here to explain another relation.",
+ "relation_types": {
+  "foundation": "{provider} provides the concepts and tools that {user} builds on",
+  "pipeline": "{provider} comes first in the workflow: {user} works on what {provider} prepares",
+  "implementation": "{provider} is the machinery that {user} is built on",
+  "application": "{provider} is applied to the data and problems of {user}",
+  "complementary": "{a} and {b} are complementary: they answer different questions about the same system"
+ },
+ "entries": [
+  {
+   "id": "databases-graph-theory",
+   "a": [
+    "databases"
+   ],
+   "b": [
+    "graph theory"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "graph theory"
+   ],
+   "headline": "Graph theory is the mathematical language that databases use to model, store, index and optimise connected data.",
+   "summary": "Graph theory studies nodes and edges; databases store and query data. The two modules meet wherever data is connected: in graph databases, in the design of relational schemas, in the structures that make queries fast, and in the way a DBMS reasons about concurrent transactions.",
+   "connections": [
+    {
+     "title": "Graph databases",
+     "title_fr": "Bases de données orientées graphe",
+     "text": "Systems such as Neo4j store the graph directly: entities are nodes, relationships are edges, and both can carry properties. Queries are traversals (neighbours, shortest paths, reachability) instead of long chains of JOINs, which is why they fit social networks, recommendation and fraud detection.",
+     "terms": [
+      "nodes (sommets)",
+      "edges (arêtes / arcs)",
+      "properties (propriétés)",
+      "traversal (parcours)",
+      "shortest path (plus court chemin)"
+     ]
+    },
+    {
+     "title": "Schema design and normalisation",
+     "title_fr": "Conception de schémas et normalisation",
+     "text": "An entity-relationship diagram is a graph: entities and relationships are vertices, links are edges. During normalisation, functional dependencies between attributes can be drawn as a directed graph, and the closure of a set of attributes (used to find candidate keys) is computed by following the dependencies like a reachability search. Foreign keys form a dependency graph between tables that fixes the order of creation and of cascading deletions.",
+     "terms": [
+      "entity-relationship diagram (diagramme entité-association)",
+      "functional dependency (dépendance fonctionnelle)",
+      "candidate key (clé candidate)",
+      "foreign key (clé étrangère)"
+     ]
+    },
+    {
+     "title": "Indexes and query optimisation",
+     "title_fr": "Index et optimisation de requêtes",
+     "text": "B-trees and B+-trees are balanced trees, i.e. connected acyclic graphs; they let the DBMS find a record in logarithmic time instead of scanning the table. The optimiser translates an SQL query into a tree (or DAG) of relational-algebra operators and searches among equivalent plans for the cheapest one.",
+     "terms": [
+      "tree (arbre)",
+      "B+-tree (arbre B+)",
+      "query plan (plan d'exécution)",
+      "DAG (graphe orienté acyclique)"
+     ]
+    },
+    {
+     "title": "Transactions and deadlocks",
+     "title_fr": "Transactions et interblocages",
+     "text": "A DBMS detects deadlocks with a wait-for graph (transactions are vertices, 'waits for' is an edge): a cycle means a deadlock. To check that a schedule is serialisable it builds a precedence graph: the schedule is conflict-serialisable if and only if that graph has no cycle.",
+     "terms": [
+      "wait-for graph (graphe d'attente)",
+      "cycle (cycle)",
+      "serialisability (sérialisabilité)",
+      "precedence graph (graphe de précédence)"
+     ]
+    }
+   ],
+   "in_practice": "Model a social network twice: with SQL tables (Users, Friendships) and in a graph database. Compare a 'friends of friends' query written with JOINs against a traversal.",
+   "study_tip": "Master traversals (BFS/DFS), shortest paths and trees first; then revisit normalisation, indexing and transactions asking 'where is the graph here?'."
+  },
+  {
+   "id": "databases-data-mining",
+   "a": [
+    "databases",
+    "data warehousing",
+    "data management"
+   ],
+   "b": [
+    "data mining"
+   ],
+   "relation": "pipeline",
+   "provider": [
+    "databases"
+   ],
+   "headline": "Databases supply, organise and prepare the data that data mining then analyses; mining is one step of knowledge discovery in databases.",
+   "summary": "Data mining looks for patterns; it needs large, clean, integrated data, which is exactly what database and data-warehouse modules teach you to build. The relation is a pipeline: database work comes first, mining comes after.",
+   "connections": [
+    {
+     "title": "The KDD pipeline",
+     "title_fr": "Processus d'extraction de connaissances (ECD)",
+     "text": "Selection, cleaning and integration of data from several sources are database tasks; mining is the analysis step that follows, and its results are stored and queried again.",
+     "terms": [
+      "data integration (intégration de données)",
+      "data cleaning (nettoyage)",
+      "KDD (extraction de connaissances à partir de données)"
+     ]
+    },
+    {
+     "title": "Warehouses and OLAP",
+     "title_fr": "Entrepôts de données et OLAP",
+     "text": "Star schemas, fact and dimension tables and aggregation queries (GROUP BY, ROLLUP, CUBE) give mining algorithms consolidated, historical data to work on.",
+     "terms": [
+      "data warehouse (entrepôt de données)",
+      "star schema (schéma en étoile)",
+      "OLAP (analyse en ligne)"
+     ]
+    },
+    {
+     "title": "SQL as the preprocessing tool",
+     "title_fr": "SQL comme outil de préparation",
+     "text": "Filtering, joins and aggregation build the table the miner reads. For association rules the input is a table of transactions (one row per basket and item), which is naturally produced by a SQL query.",
+     "terms": [
+      "transaction table (table de transactions)",
+      "join (jointure)",
+      "aggregation (agrégation)"
+     ]
+    }
+   ],
+   "in_practice": "Build the course-by-concept table of this very project with a SQL query, then mine it with FP-Growth.",
+   "study_tip": "Learn star schemas and aggregation first, then Apriori / FP-Growth on the resulting table."
+  },
+  {
+   "id": "databases-operating-systems",
+   "a": [
+    "databases"
+   ],
+   "b": [
+    "operating systems",
+    "file systems",
+    "memory management"
+   ],
+   "relation": "implementation",
+   "provider": [
+    "operating systems"
+   ],
+   "headline": "A DBMS runs on top of the operating system and reuses, or deliberately replaces, its services for storage, memory and concurrency.",
+   "summary": "Both modules manage shared resources (disk, memory, CPU time) for many users at once, so the same problems come back with different names.",
+   "connections": [
+    {
+     "title": "Storage and buffering",
+     "title_fr": "Stockage et gestion de tampons",
+     "text": "Tables and indexes are stored in files organised in pages. The DBMS keeps its own buffer pool, similar to the OS page cache and page replacement policies (LRU and variants), because it knows its access patterns better than the OS.",
+     "terms": [
+      "file system (système de fichiers)",
+      "page (page)",
+      "buffer pool (tampon)",
+      "page replacement (remplacement de pages)"
+     ]
+    },
+    {
+     "title": "Concurrency control",
+     "title_fr": "Contrôle de concurrence",
+     "text": "OS synchronisation (locks, semaphores, deadlocks) and DBMS concurrency control (locking, timestamps) solve the same problem at two levels: protecting shared data from interleaved access.",
+     "terms": [
+      "lock (verrou)",
+      "deadlock (interblocage)",
+      "semaphore (sémaphore)",
+      "isolation (isolation)"
+     ]
+    },
+    {
+     "title": "Crash recovery",
+     "title_fr": "Reprise après panne",
+     "text": "Journaling file systems and the write-ahead log of a DBMS both write the intention before the data, so the system can return to a consistent state after a crash.",
+     "terms": [
+      "journal / write-ahead log (journal de transactions)",
+      "recovery (reprise)",
+      "durability (durabilité)"
+     ]
+    }
+   ],
+   "in_practice": "Compare what happens to a half-finished update when the power fails, with a plain file and with a DBMS transaction.",
+   "study_tip": "Study processes, threads and synchronisation before locking and recovery in the database module."
+  },
+  {
+   "id": "databases-information-security",
+   "a": [
+    "databases"
+   ],
+   "b": [
+    "information security",
+    "authentication",
+    "privacy"
+   ],
+   "relation": "complementary",
+   "provider": null,
+   "headline": "Databases hold the data that security must protect: confidentiality, integrity and availability are enforced at the database level too.",
+   "summary": "A database is a prime target because it concentrates valuable data. Security measures appear in the DBMS itself and in the way applications talk to it.",
+   "connections": [
+    {
+     "title": "Access control",
+     "title_fr": "Contrôle d'accès",
+     "text": "Users, roles and privileges (GRANT / REVOKE), views that hide columns or rows, and the principle of least privilege decide who can read or modify what.",
+     "terms": [
+      "role (rôle)",
+      "privilege (privilège)",
+      "view (vue)",
+      "least privilege (moindre privilège)"
+     ]
+    },
+    {
+     "title": "SQL injection",
+     "title_fr": "Injection SQL",
+     "text": "Building a query by concatenating user input lets an attacker change its meaning. Prepared statements and input validation are the standard defence.",
+     "terms": [
+      "prepared statement (requête préparée)",
+      "input validation (validation des entrées)"
+     ]
+    },
+    {
+     "title": "Encryption, audit and privacy",
+     "title_fr": "Chiffrement, audit et vie privée",
+     "text": "Data can be encrypted at rest and in transit, access can be logged and audited, and personal data needs minimisation and anonymisation.",
+     "terms": [
+      "encryption (chiffrement)",
+      "audit (audit)",
+      "anonymisation (anonymisation)"
+     ]
+    }
+   ],
+   "in_practice": "Show a login form vulnerable to SQL injection, then fix it with a prepared statement.",
+   "study_tip": "Learn SQL well first, then study attacks and defences on the same queries."
+  },
+  {
+   "id": "databases-data-structures",
+   "a": [
+    "databases"
+   ],
+   "b": [
+    "data structures",
+    "hash tables",
+    "trees",
+    "sorting"
+   ],
+   "relation": "implementation",
+   "provider": [
+    "data structures"
+   ],
+   "headline": "Data structures are the machinery inside a database engine: indexes, join algorithms and sorting are classical structures and algorithms at disk scale.",
+   "summary": "Everything that makes a DBMS fast is a data-structure choice made for disk pages instead of memory cells.",
+   "connections": [
+    {
+     "title": "Indexes",
+     "title_fr": "Index",
+     "text": "B+-trees support equality and range search in logarithmic time; hash indexes give constant-time equality lookups but no range queries.",
+     "terms": [
+      "B+-tree (arbre B+)",
+      "hash index (index de hachage)",
+      "range query (requête par intervalle)"
+     ]
+    },
+    {
+     "title": "Join algorithms",
+     "title_fr": "Algorithmes de jointure",
+     "text": "Nested-loop, sort-merge and hash joins are different data-structure and algorithm choices; the optimiser picks one using the sizes of the tables.",
+     "terms": [
+      "hash join (jointure par hachage)",
+      "sort-merge join (jointure tri-fusion)",
+      "nested loops (boucles imbriquées)"
+     ]
+    },
+    {
+     "title": "External sorting",
+     "title_fr": "Tri externe",
+     "text": "When the data does not fit in memory, sorting uses merge passes over disk-resident runs, which also serve ORDER BY, GROUP BY and duplicate elimination.",
+     "terms": [
+      "external merge sort (tri externe par fusion)",
+      "run (séquence triée)"
+     ]
+    }
+   ],
+   "in_practice": "Measure a query with and without an index on a large table and explain the difference with the tree height.",
+   "study_tip": "Know trees and hashing in memory first; then see why the disk changes the design."
+  },
+  {
+   "id": "algorithms-graph-theory",
+   "a": [
+    "algorithms",
+    "graph algorithms",
+    "algorithm analysis"
+   ],
+   "b": [
+    "graph theory"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "graph theory"
+   ],
+   "headline": "Graph theory supplies the objects and theorems; algorithms turn them into efficient procedures.",
+   "summary": "Graph theory defines what a path, a cycle, a tree or a flow is and proves their properties. The algorithms module asks how fast we can compute them, and which problems are hard.",
+   "connections": [
+    {
+     "title": "Traversal and shortest paths",
+     "title_fr": "Parcours et plus courts chemins",
+     "text": "BFS and DFS explore a graph in O(V+E) with adjacency lists; Dijkstra and Bellman-Ford compute shortest paths; topological sorting orders a directed acyclic graph.",
+     "terms": [
+      "BFS / DFS (parcours en largeur / profondeur)",
+      "Dijkstra",
+      "Bellman-Ford",
+      "topological sort (tri topologique)"
+     ]
+    },
+    {
+     "title": "Trees, spanning trees and flows",
+     "title_fr": "Arbres couvrants et flots",
+     "text": "Kruskal and Prim build a minimum spanning tree; Ford-Fulkerson computes a maximum flow. Their correctness proofs use graph-theory lemmas (cut property, max-flow min-cut).",
+     "terms": [
+      "minimum spanning tree (arbre couvrant minimal)",
+      "maximum flow (flot maximal)",
+      "cut property (propriété de coupe)"
+     ]
+    },
+    {
+     "title": "Representation and hardness",
+     "title_fr": "Représentation et difficulté",
+     "text": "The choice between adjacency matrix and adjacency list changes the cost of every algorithm. Some graph problems (colouring, travelling salesman, Hamiltonian cycle) are NP-hard, which links the topic to complexity theory.",
+     "terms": [
+      "adjacency list (liste d'adjacence)",
+      "NP-hard (NP-difficile)",
+      "graph colouring (coloration)"
+     ]
+    }
+   ],
+   "in_practice": "Implement BFS and Dijkstra on the same graph, then compare the running time on a dense and a sparse graph.",
+   "study_tip": "Learn the vocabulary (graph theory) first, then the algorithms and their complexity."
+  },
+  {
+   "id": "graph-theory-computer-networks",
+   "a": [
+    "graph theory"
+   ],
+   "b": [
+    "computer networks",
+    "routing",
+    "wireless networks",
+    "telecommunications"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "graph theory"
+   ],
+   "headline": "A network is a graph, and the main network protocols are graph algorithms running on routers.",
+   "summary": "Routers are vertices and links are weighted edges, so questions about reachability, best route and resilience are graph-theory questions.",
+   "connections": [
+    {
+     "title": "Routing is shortest path",
+     "title_fr": "Le routage est un plus court chemin",
+     "text": "Link-state protocols such as OSPF run Dijkstra on the topology; distance-vector protocols such as RIP are distributed Bellman-Ford. Between autonomous systems, BGP works on a graph of ASes and chooses paths with policies, not just distance.",
+     "terms": [
+      "OSPF (Dijkstra)",
+      "RIP (Bellman-Ford)",
+      "autonomous system (système autonome)",
+      "BGP"
+     ]
+    },
+    {
+     "title": "Loop-free topologies",
+     "title_fr": "Topologies sans boucle",
+     "text": "The Spanning Tree Protocol builds a spanning tree of a switched network to remove loops while keeping every device connected.",
+     "terms": [
+      "spanning tree (arbre couvrant)",
+      "loop (boucle)",
+      "switch (commutateur)"
+     ]
+    },
+    {
+     "title": "Resilience and capacity",
+     "title_fr": "Résilience et capacité",
+     "text": "Cut vertices and bridges show where one failure disconnects the network; maximum flow models the capacity between two points.",
+     "terms": [
+      "connectivity (connexité)",
+      "cut vertex / bridge (point d'articulation / pont)",
+      "max flow (flot maximal)"
+     ]
+    }
+   ],
+   "in_practice": "Draw the topology of your TP4 BGP lab as a graph and list which edges are bridges.",
+   "study_tip": "Learn Dijkstra and Bellman-Ford before OSPF and RIP."
+  },
+  {
+   "id": "graph-theory-data-mining",
+   "a": [
+    "graph theory",
+    "social network analysis"
+   ],
+   "b": [
+    "data mining",
+    "data science",
+    "big data"
+   ],
+   "relation": "application",
+   "provider": [
+    "graph theory"
+   ],
+   "headline": "Many data-mining tasks run on data that is naturally a graph: the web, social networks, citations, and concept networks such as this project's.",
+   "summary": "Graph theory gives data mining its measures of importance and structure for connected data.",
+   "connections": [
+    {
+     "title": "Link analysis",
+     "title_fr": "Analyse de liens",
+     "text": "PageRank models a random surfer walking on the web graph; centrality measures (degree, betweenness) rank the most important nodes.",
+     "terms": [
+      "PageRank",
+      "centrality (centralité)",
+      "betweenness (intermédiarité)"
+     ]
+    },
+    {
+     "title": "Social network analysis",
+     "title_fr": "Analyse des réseaux sociaux",
+     "text": "Degree distributions, communities and the spread of information are studied with graph measures.",
+     "terms": [
+      "community (communauté)",
+      "degree (degré)",
+      "diffusion (diffusion)"
+     ]
+    },
+    {
+     "title": "Graph patterns",
+     "title_fr": "Motifs dans les graphes",
+     "text": "Frequent subgraph mining generalises frequent itemset mining to graph data.",
+     "terms": [
+      "frequent subgraph (sous-graphe fréquent)",
+      "knowledge graph (graphe de connaissances)"
+     ]
+    }
+   ],
+   "in_practice": "Build a concept graph from course co-occurrence (as this project does) and rank concepts by betweenness.",
+   "study_tip": "Learn centrality and shortest paths first, then PageRank."
+  },
+  {
+   "id": "graph-theory-machine-learning",
+   "a": [
+    "graph theory"
+   ],
+   "b": [
+    "machine learning",
+    "neural networks",
+    "artificial intelligence",
+    "bayesian inference"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "graph theory"
+   ],
+   "headline": "Graphs describe the structure of dependencies that probabilistic and neural models use.",
+   "summary": "In machine learning, graphs show up as models (variables and their dependencies) and as data (nodes with neighbours).",
+   "connections": [
+    {
+     "title": "Probabilistic graphical models",
+     "title_fr": "Modèles graphiques probabilistes",
+     "text": "A Bayesian network is a directed acyclic graph whose nodes are random variables and whose edges are dependencies; the graph tells which variables are conditionally independent.",
+     "terms": [
+      "Bayesian network (réseau bayésien)",
+      "conditional independence (indépendance conditionnelle)",
+      "DAG (graphe orienté acyclique)"
+     ]
+    },
+    {
+     "title": "Graph neural networks",
+     "title_fr": "Réseaux de neurones sur graphes",
+     "text": "Each node updates its representation using the representations of its neighbours (message passing), so the architecture follows the graph.",
+     "terms": [
+      "message passing (passage de messages)",
+      "node embedding (plongement de nœud)"
+     ]
+    },
+    {
+     "title": "Computation graphs",
+     "title_fr": "Graphes de calcul",
+     "text": "Training a neural network applies backpropagation on the computation graph of the model, a directed acyclic graph of operations.",
+     "terms": [
+      "computation graph (graphe de calcul)",
+      "backpropagation (rétropropagation)"
+     ]
+    }
+   ],
+   "in_practice": "Draw a small Bayesian network and read two independence statements from its edges.",
+   "study_tip": "Learn probability first, then graphical models."
+  },
+  {
+   "id": "machine-learning-statistics",
+   "a": [
+    "machine learning"
+   ],
+   "b": [
+    "statistics",
+    "regression",
+    "hypothesis testing"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "statistics"
+   ],
+   "headline": "Statistics provides the theory of estimation, uncertainty and evaluation on which machine learning is built.",
+   "summary": "The two fields overlap strongly: statistics emphasises inference and explanation, machine learning emphasises prediction and scale.",
+   "connections": [
+    {
+     "title": "Models that both fields share",
+     "title_fr": "Modèles communs",
+     "text": "Linear and logistic regression, Bayesian inference and generalised models come from statistics and are the first models studied in machine learning.",
+     "terms": [
+      "regression (régression)",
+      "estimation (estimation)",
+      "likelihood (vraisemblance)"
+     ]
+    },
+    {
+     "title": "Bias, variance and generalisation",
+     "title_fr": "Biais, variance et généralisation",
+     "text": "The bias-variance trade-off and overfitting are statistical ideas about how well a model estimated on a sample works on new data.",
+     "terms": [
+      "bias-variance (biais-variance)",
+      "overfitting (surapprentissage)"
+     ]
+    },
+    {
+     "title": "Evaluation",
+     "title_fr": "Évaluation",
+     "text": "Train/test splits, cross-validation, confidence intervals and significance tests tell whether a measured improvement is real.",
+     "terms": [
+      "cross-validation (validation croisée)",
+      "confidence interval (intervalle de confiance)",
+      "hypothesis test (test d'hypothèse)"
+     ]
+    }
+   ],
+   "in_practice": "Fit a regression, then report an error with a confidence interval.",
+   "study_tip": "Learn descriptive and inferential statistics before model evaluation."
+  },
+  {
+   "id": "machine-learning-linear-algebra",
+   "a": [
+    "machine learning",
+    "neural networks",
+    "regression"
+   ],
+   "b": [
+    "linear algebra"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "linear algebra"
+   ],
+   "headline": "Linear algebra is the computational language of machine learning: data, parameters and many learning rules are vectors and matrices.",
+   "summary": "Without matrices and vectors, models cannot be written compactly or computed efficiently.",
+   "connections": [
+    {
+     "title": "Data and models as matrices",
+     "title_fr": "Données et modèles sous forme de matrices",
+     "text": "A dataset is a matrix, linear regression has a closed-form solution (the normal equation), and each layer of a neural network is a matrix multiplication followed by a non-linearity.",
+     "terms": [
+      "matrix (matrice)",
+      "normal equation (équation normale)",
+      "matrix multiplication (produit matriciel)"
+     ]
+    },
+    {
+     "title": "Geometry of data",
+     "title_fr": "Géométrie des données",
+     "text": "Distances, projections, eigenvectors and the singular value decomposition underlie similarity measures and dimensionality reduction such as PCA.",
+     "terms": [
+      "eigenvector (vecteur propre)",
+      "SVD (décomposition en valeurs singulières)",
+      "projection (projection)"
+     ]
+    },
+    {
+     "title": "Gradients",
+     "title_fr": "Gradients",
+     "text": "Training follows the gradient of the loss, a vector of partial derivatives, which links the topic with multivariable calculus.",
+     "terms": [
+      "gradient (gradient)",
+      "partial derivative (dérivée partielle)"
+     ]
+    }
+   ],
+   "in_practice": "Solve a linear regression with the normal equation in NumPy and compare it with gradient descent.",
+   "study_tip": "Review matrix operations and eigenvalues before the first ML lab."
+  },
+  {
+   "id": "machine-learning-probability",
+   "a": [
+    "machine learning",
+    "classification",
+    "bayesian inference"
+   ],
+   "b": [
+    "probability",
+    "random variables"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "probability"
+   ],
+   "headline": "Probability gives machine learning its way of describing uncertainty and justifies its loss functions.",
+   "summary": "Many 'ad hoc' choices in machine learning are probabilistic assumptions in disguise.",
+   "connections": [
+    {
+     "title": "Loss functions as likelihoods",
+     "title_fr": "Fonctions de perte et vraisemblance",
+     "text": "Minimising squared error is maximum likelihood under Gaussian noise; cross-entropy is maximum likelihood for categorical outputs.",
+     "terms": [
+      "maximum likelihood (maximum de vraisemblance)",
+      "cross-entropy (entropie croisée)"
+     ]
+    },
+    {
+     "title": "Bayes' rule and classifiers",
+     "title_fr": "Règle de Bayes et classifieurs",
+     "text": "Naive Bayes applies Bayes' rule with an independence assumption; generative models describe how data are produced.",
+     "terms": [
+      "Bayes' rule (règle de Bayes)",
+      "prior / posterior (a priori / a posteriori)"
+     ]
+    },
+    {
+     "title": "Uncertainty",
+     "title_fr": "Incertitude",
+     "text": "Predicted probabilities and calibration tell how confident a model is, which matters for decisions.",
+     "terms": [
+      "random variable (variable aléatoire)",
+      "calibration (calibration)"
+     ]
+    }
+   ],
+   "in_practice": "Show that minimising mean squared error equals maximum likelihood with Gaussian noise.",
+   "study_tip": "Review random variables, expectation and conditional probability first."
+  },
+  {
+   "id": "data-mining-statistics",
+   "a": [
+    "data mining",
+    "data science"
+   ],
+   "b": [
+    "statistics",
+    "probability",
+    "hypothesis testing"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "statistics"
+   ],
+   "headline": "Statistics tells data mining which patterns are real and which are accidents of a large search.",
+   "summary": "Mining examines thousands of candidate patterns; statistics explains why some will look interesting by chance.",
+   "connections": [
+    {
+     "title": "Validating patterns",
+     "title_fr": "Valider les motifs",
+     "text": "Support, confidence and lift are descriptive; significance tests and confidence intervals show whether a pattern is likely to be real. Searching many patterns without correction produces false discoveries (multiple testing).",
+     "terms": [
+      "significance test (test de significativité)",
+      "multiple testing (tests multiples)",
+      "false discovery (fausse découverte)"
+     ]
+    },
+    {
+     "title": "Sampling and descriptive statistics",
+     "title_fr": "Échantillonnage et statistiques descriptives",
+     "text": "Exploring distributions, outliers and correlations is the first step before mining, and sampling lets algorithms run on large data.",
+     "terms": [
+      "distribution (distribution)",
+      "outlier (valeur aberrante)",
+      "sampling (échantillonnage)"
+     ]
+    },
+    {
+     "title": "Correlation is not causation",
+     "title_fr": "Corrélation et causalité",
+     "text": "A mined association does not show that one item causes the other: a confounding variable may drive both.",
+     "terms": [
+      "correlation (corrélation)",
+      "confounder (variable de confusion)"
+     ]
+    }
+   ],
+   "in_practice": "Take the highest-lift rules of this project and check how many co-occurrences support them.",
+   "study_tip": "Learn descriptive statistics and hypothesis testing before reading mining results critically."
+  },
+  {
+   "id": "computer-networks-information-security",
+   "a": [
+    "computer networks",
+    "tcp ip",
+    "wireless networks"
+   ],
+   "b": [
+    "information security",
+    "cryptography",
+    "firewalls",
+    "authentication"
+   ],
+   "relation": "complementary",
+   "provider": null,
+   "headline": "Security adds confidentiality, integrity and authentication on top of protocols that were designed for connectivity, not for protection.",
+   "summary": "The network module explains how data travels; the security module explains how it is attacked and defended on the way.",
+   "connections": [
+    {
+     "title": "Attacks that exploit protocols",
+     "title_fr": "Attaques exploitant les protocoles",
+     "text": "ARP spoofing, SYN floods and denial of service abuse how the layers work, so understanding TCP/IP is a prerequisite for understanding the attack.",
+     "terms": [
+      "ARP spoofing",
+      "denial of service (déni de service)",
+      "TCP handshake (poignée de main TCP)"
+     ]
+    },
+    {
+     "title": "Secure protocols",
+     "title_fr": "Protocoles sécurisés",
+     "text": "TLS, IPsec and VPNs add encryption and authentication at different layers; certificates link a key to an identity.",
+     "terms": [
+      "TLS",
+      "IPsec",
+      "VPN",
+      "certificate (certificat)"
+     ]
+    },
+    {
+     "title": "Defence in depth",
+     "title_fr": "Défense en profondeur",
+     "text": "Firewalls, network segmentation, DMZ and intrusion detection filter and monitor traffic based on the network structure.",
+     "terms": [
+      "firewall (pare-feu)",
+      "DMZ",
+      "intrusion detection (détection d'intrusion)"
+     ]
+    }
+   ],
+   "in_practice": "Capture a TCP handshake with a packet analyser, then show what TLS adds to the same connection.",
+   "study_tip": "Know the protocol stack first; then study which layer each attack targets."
+  },
+  {
+   "id": "computer-networks-distributed-systems",
+   "a": [
+    "computer networks",
+    "client server"
+   ],
+   "b": [
+    "distributed systems",
+    "cloud computing",
+    "scalability"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "computer networks"
+   ],
+   "headline": "Networks are the communication layer that distributed systems build on, and their imperfections shape distributed-systems design.",
+   "summary": "A distributed system is a set of machines cooperating through messages; delay, loss and partitions of the network are what make it hard.",
+   "connections": [
+    {
+     "title": "Communication",
+     "title_fr": "Communication",
+     "text": "Sockets, RPC and REST over TCP/HTTP are the building blocks; the choice of protocol decides latency and reliability.",
+     "terms": [
+      "socket (socket)",
+      "RPC",
+      "latency (latence)"
+     ]
+    },
+    {
+     "title": "Failures and agreement",
+     "title_fr": "Pannes et accord",
+     "text": "Messages can be delayed or lost and nodes can crash, so replication and consensus protocols are designed for partial failure.",
+     "terms": [
+      "partial failure (panne partielle)",
+      "consensus (consensus)",
+      "replication (réplication)"
+     ]
+    },
+    {
+     "title": "Scalability",
+     "title_fr": "Passage à l'échelle",
+     "text": "Load balancing, caching and content delivery depend on network topology and bandwidth.",
+     "terms": [
+      "load balancing (répartition de charge)",
+      "bandwidth (bande passante)"
+     ]
+    }
+   ],
+   "in_practice": "Measure the round-trip time between two machines, then discuss what it implies for a replicated database.",
+   "study_tip": "Study TCP and latency before consensus and replication."
+  },
+  {
+   "id": "operating-systems-distributed-systems",
+   "a": [
+    "operating systems",
+    "concurrency",
+    "virtualization"
+   ],
+   "b": [
+    "distributed systems",
+    "cloud computing",
+    "parallel computing"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "operating systems"
+   ],
+   "headline": "Distributed systems extend the ideas of an operating system (processes, synchronisation, files) across several machines.",
+   "summary": "Every OS concept returns, with a network in the middle and with failures to handle.",
+   "connections": [
+    {
+     "title": "Processes and synchronisation",
+     "title_fr": "Processus et synchronisation",
+     "text": "Mutual exclusion on one machine becomes distributed locking and coordination across machines, with no shared memory and no shared clock.",
+     "terms": [
+      "mutual exclusion (exclusion mutuelle)",
+      "coordination (coordination)",
+      "logical clock (horloge logique)"
+     ]
+    },
+    {
+     "title": "Files and storage",
+     "title_fr": "Fichiers et stockage",
+     "text": "Local file systems are extended to distributed file systems that split and replicate files across nodes.",
+     "terms": [
+      "distributed file system (système de fichiers distribué)",
+      "replication (réplication)"
+     ]
+    },
+    {
+     "title": "Virtualisation and containers",
+     "title_fr": "Virtualisation et conteneurs",
+     "text": "Virtual machines and containers, built on OS isolation mechanisms, are the unit of deployment in the cloud.",
+     "terms": [
+      "virtual machine (machine virtuelle)",
+      "container (conteneur)",
+      "isolation (isolation)"
+     ]
+    }
+   ],
+   "in_practice": "Compare a lock inside one process with a lock shared between two servers and list what can go wrong in the second case.",
+   "study_tip": "Master threads and synchronisation first, then distributed coordination."
+  },
+  {
+   "id": "compilers-formal-languages",
+   "a": [
+    "compilers"
+   ],
+   "b": [
+    "formal languages",
+    "automata theory"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "formal languages",
+    "automata theory"
+   ],
+   "headline": "Formal-language theory is the theory behind each phase of a compiler's front end.",
+   "summary": "Compilers turn text into a program; formal languages explain which texts are valid and how to recognise them.",
+   "connections": [
+    {
+     "title": "Lexical analysis",
+     "title_fr": "Analyse lexicale",
+     "text": "Tokens are described by regular expressions and recognised by finite automata, which is exactly how scanner generators work.",
+     "terms": [
+      "regular expression (expression régulière)",
+      "finite automaton (automate fini)",
+      "token (lexème)"
+     ]
+    },
+    {
+     "title": "Syntax analysis",
+     "title_fr": "Analyse syntaxique",
+     "text": "The syntax of a programming language is described by a context-free grammar and recognised by parsers (LL, LR), the practical form of pushdown automata.",
+     "terms": [
+      "context-free grammar (grammaire hors-contexte)",
+      "parser (analyseur syntaxique)",
+      "pushdown automaton (automate à pile)"
+     ]
+    },
+    {
+     "title": "Limits of what can be checked",
+     "title_fr": "Limites de ce qui est vérifiable",
+     "text": "Some properties (such as type correctness or variable declaration) are not context-free and are checked in the semantic phase.",
+     "terms": [
+      "semantic analysis (analyse sémantique)",
+      "syntax tree (arbre syntaxique)"
+     ]
+    }
+   ],
+   "in_practice": "Write a regular expression for identifiers, then a grammar for arithmetic expressions.",
+   "study_tip": "Learn automata and grammars first; the compiler phases then become applications."
+  },
+  {
+   "id": "data-structures-algorithms",
+   "a": [
+    "data structures",
+    "stacks and queues",
+    "linked lists",
+    "trees",
+    "hash tables"
+   ],
+   "b": [
+    "algorithms",
+    "sorting",
+    "searching",
+    "algorithm analysis"
+   ],
+   "relation": "complementary",
+   "provider": null,
+   "headline": "Data structures and algorithms are two sides of the same design decision: the structure decides what an algorithm can do efficiently.",
+   "summary": "An algorithm is a procedure that works on a data structure; changing one changes the cost of the other.",
+   "connections": [
+    {
+     "title": "Cost depends on the structure",
+     "title_fr": "Le coût dépend de la structure",
+     "text": "Searching a value costs O(n) in an unsorted array, O(log n) in a balanced search tree or sorted array and O(1) on average in a hash table.",
+     "terms": [
+      "array (tableau)",
+      "binary search tree (arbre binaire de recherche)",
+      "hash table (table de hachage)"
+     ]
+    },
+    {
+     "title": "Structures built for algorithms",
+     "title_fr": "Structures conçues pour les algorithmes",
+     "text": "Heaps support priority queues in Dijkstra and heap sort; stacks support depth-first search and expression evaluation; queues support breadth-first search.",
+     "terms": [
+      "heap (tas)",
+      "stack (pile)",
+      "queue (file)"
+     ]
+    },
+    {
+     "title": "Analysis",
+     "title_fr": "Analyse",
+     "text": "Asymptotic notation and amortised analysis compare solutions independently of the machine.",
+     "terms": [
+      "Big-O (grand O)",
+      "amortised cost (coût amorti)"
+     ]
+    }
+   ],
+   "in_practice": "Count the operations needed to search 1 million values in an array, a sorted array and a hash table.",
+   "study_tip": "Study the two modules together: each new structure should come with the algorithms it enables."
+  },
+  {
+   "id": "cryptography-number-theory",
+   "a": [
+    "cryptography",
+    "information security"
+   ],
+   "b": [
+    "number theory",
+    "discrete mathematics"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "number theory"
+   ],
+   "headline": "Public-key cryptography is built on number theory: its security rests on problems that are easy in one direction and hard in the other.",
+   "summary": "Modular arithmetic and prime numbers turn into encryption, signatures and key exchange.",
+   "connections": [
+    {
+     "title": "RSA",
+     "title_fr": "RSA",
+     "text": "Keys are built from two large primes; encryption and decryption use modular exponentiation, and correctness follows from Euler's theorem. Security rests on the difficulty of factoring.",
+     "terms": [
+      "modular arithmetic (arithmétique modulaire)",
+      "Euler's theorem (théorème d'Euler)",
+      "factoring (factorisation)"
+     ]
+    },
+    {
+     "title": "Diffie-Hellman and discrete logarithm",
+     "title_fr": "Diffie-Hellman et logarithme discret",
+     "text": "Two parties agree on a shared secret over a public channel because computing a discrete logarithm is hard.",
+     "terms": [
+      "discrete logarithm (logarithme discret)",
+      "key exchange (échange de clés)"
+     ]
+    },
+    {
+     "title": "Primality and randomness",
+     "title_fr": "Primalité et aléa",
+     "text": "Generating keys needs fast primality tests (Miller-Rabin) and good randomness.",
+     "terms": [
+      "primality test (test de primalité)",
+      "Miller-Rabin"
+     ]
+    }
+   ],
+   "in_practice": "Do a toy RSA with small primes by hand, then discuss why real keys use 2048 bits or more.",
+   "study_tip": "Learn congruences, gcd and modular inverses first."
+  },
+  {
+   "id": "complexity-algorithms",
+   "a": [
+    "computational complexity",
+    "computability"
+   ],
+   "b": [
+    "algorithms",
+    "algorithm analysis",
+    "graph algorithms"
+   ],
+   "relation": "foundation",
+   "provider": [
+    "computational complexity"
+   ],
+   "headline": "Complexity theory tells the algorithms module which problems can be solved efficiently and which probably cannot.",
+   "summary": "Algorithm analysis measures one algorithm; complexity theory classifies problems.",
+   "connections": [
+    {
+     "title": "Classes of problems",
+     "title_fr": "Classes de problèmes",
+     "text": "P contains problems solvable in polynomial time; NP those whose solutions can be verified in polynomial time; NP-complete problems are the hardest in NP.",
+     "terms": [
+      "P / NP",
+      "NP-complete (NP-complet)",
+      "polynomial time (temps polynomial)"
+     ]
+    },
+    {
+     "title": "Reductions",
+     "title_fr": "Réductions",
+     "text": "To show a new problem is hard, reduce a known hard problem to it; this also transfers algorithms in the other direction.",
+     "terms": [
+      "reduction (réduction)",
+      "SAT"
+     ]
+    },
+    {
+     "title": "What to do with hard problems",
+     "title_fr": "Que faire des problèmes difficiles",
+     "text": "Approximation algorithms, heuristics and parameterised algorithms give useful answers when exact polynomial algorithms are unlikely.",
+     "terms": [
+      "approximation (approximation)",
+      "heuristic (heuristique)"
+     ]
+    }
+   ],
+   "in_practice": "Prove that a verifier for the travelling salesman decision problem runs in polynomial time.",
+   "study_tip": "Master algorithm analysis (Big-O) before reductions."
+  }
+ ]
+}

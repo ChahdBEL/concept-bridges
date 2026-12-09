@@ -1,0 +1,95 @@
+year_code,track,semester,module,course_id,concepts
+1CP,,S1,Histoire d’Algérie,211,
+1CP,,S1,Digital & AI Literacy,181,artificial intelligence
+1CP,,S1,Algorithmique et structures de données statiques,5,algorithms|data structures|searching|sorting
+1CP,,S1,Architecture des ordinateurs 1,6,computer architecture|digital logic
+1CP,,S1,Linux System and Foundations,7,linux|operating systems|scripting
+1CP,,S1,Analyse mathématique 1,8,calculus
+1CP,,S1,Algèbre 1,10,linear algebra
+1CP,,S1,Electricité,12,electronics
+2CP,,S1,Soft Skills/humanities electives/ IT,210,
+2CP,,S1,Computer Networks,209,computer networks|tcp ip
+2CP,,S1,Architecture des ordinateurs 2,51,computer architecture|assembly language
+2CP,,S1,Analyse mathématique 3,54,calculus|multivariable calculus
+2CP,,S1,Algèbre 3,55,linear algebra
+2CP,,S1,Electronique fondamentale 2,56,electronics|digital logic
+2CP,,S1,Probability and Statistics 1,59,probability|statistics|random variables
+2CP,,S1,Langue anglaise 2,62,
+2CP,,S1,Programmation orientée objet,68,object oriented programming|inheritance|encapsulation
+1SC,,S1,Operating System 1,92,operating systems|process scheduling|memory management
+1SC,,S1,Réseaux 1,93,computer networks|tcp ip|routing
+1SC,,S1,Introduction au Génie Logiciel,94,software engineering|uml|requirements engineering
+1SC,,S1,Bases de Données,95,databases|relational model|sql|database design
+1SC,,S1,Théorie des Langages,96,formal languages|automata theory|compilers
+1SC,,S1,Analyse Numérique,97,numerical methods
+1SC,,S1,Recherche Opérationnelle,98,graph theory|graph algorithms|optimization
+1SC,,S1,Langue Anglaise 1,99,
+2SC,common,S1,LEAN STARTUP,212,
+2SC,ISI,S1,Technologies et développement Web,102,web development
+2SC,ISI,S1,Systèmes d’Aide à la Décision ISI,101,business intelligence|information systems
+2SC,ISI,S1,Ingénierie de Connaissances,66,knowledge representation|artificial intelligence
+2SC,ISI,S1,Analyse et Conception des Algorithmes Avancés,63,algorithms|algorithm analysis|computational complexity
+2SC,ISI,S1,ISI-Bases de données avancées,61,databases|query optimization|transaction processing
+2SC,ISI,S1,Embedded Systems I,57,embedded systems|microcontrollers
+2SC,IASD,S1,Interaction Homme-Machine,162,human computer interaction
+2SC,IASD,S1,Réseaux avancés IASD,131,computer networks|routing
+2SC,IASD,S1,Complexity and Problem Solving,129,computational complexity|algorithm analysis
+2SC,IASD,S1,Réseaux avancés,60,computer networks|routing
+2SC,IASD,S1,Mathématiques Avancées pour la Science de Données,128,linear algebra|optimization|statistics
+2SC,IASD,S1,Software Engineering for Data Science,127,software engineering|data science
+2SC,IASD,S1,IASD-Bases de Données Avancées,126,databases|query optimization|transaction processing
+2SC,IASD,S1,Machine Learning,125,machine learning|classification|regression|model evaluation
+2SC,IASD,S1,Ingénierie des Connaissances,124,knowledge representation|artificial intelligence
+2SC,CYS,S1,Information and Data Security,180,information security|privacy
+2SC,CYS,S1,Computer Systems and Network Security,179,information security|firewalls|computer networks
+2SC,CYS,S1,Advanced Databases,178,databases|query optimization
+2SC,CYS,S1,Web and Mobile Development,177,web development|mobile applications
+2SC,CYS,S1,Advanced Cryptography,176,cryptography
+2SC,CYS,S1,Advanced Networks,175,computer networks|routing
+2SC,CYS,S1,Fundamentals of Artificial Intelligence,174,artificial intelligence|machine learning|neural networks|reinforcement learning|natural language processing|model evaluation
+2SC,CYS,S1,Complexity and Problem Solving,173,computational complexity|algorithm analysis
+3SC,ISI,S1,Apprentissage Automatique et Fouille de données isi,123,machine learning|data mining
+3SC,ISI,S1,Internet des objets,43,internet of things|embedded systems
+3SC,ISI,S1,Cloud Computing ISI,45,cloud computing|virtualization|distributed systems
+3SC,ISI,S1,Advanced Artificial Intelligence,46,artificial intelligence|neural networks|fuzzy logic|metaheuristics|machine learning
+3SC,ISI,S1,Robotique,50,robotics
+3SC,ISI,S1,Entreprenariat et éthique professionnelle,53,
+3SC,ISI,S1,Big Data,106,big data
+3SC,ISI,S1,Information Retrieval,107,information retrieval
+3SC,ISI,S1,Systèmes multi-agents,108,artificial intelligence
+3SC,ISI,S1 Master,Conduite de projets Scientifiques,113,project management
+3SC,ISI,S1 Master,Méthodologie de recherche scientifique,114,
+3SC,ISI,S1 Master,Innovation et valorisation de la recherche /Méthodologie de la recherche documentaire et Veille technologique,115,
+3SC,ISI,S1 Master,Ethique professionnelle,116,
+3SC,ISI,S2,Projet de fin d’étude,23,
+3SC,SIW,S1,Systèmes multi-agents,183,artificial intelligence
+3SC,SIW,S1,Bases de données Avancées 2,9,databases|query optimization|distributed databases
+3SC,SIW,S1,Apprentissage Automatique et Fouille de données siw,11,machine learning|data mining
+3SC,SIW,S1,Internet des Objets,13,internet of things
+3SC,SIW,S1,Web sémantique et web de données,14,knowledge representation|web development|xml
+3SC,SIW,S1,Cloud Computing SIW,15,cloud computing|virtualization|distributed systems
+3SC,SIW,S1,Entreprenariat et éthique professionnelle,17,
+3SC,SIW,S1,Système d’information Géographique,18,information systems
+3SC,SIW,S1,Interopérabilité des systèmes d’information,105,data integration|information systems
+3SC,SIW,S1 Master,Conduite de projets Scientifiques,117,project management
+3SC,SIW,S1 Master,Méthodologie de recherche Scientifique,118,
+3SC,SIW,S1 Master,Innovation et valorisation de la recherche / Méthodologie documentaire et Veille technologique,119,
+3SC,SIW,S1 Master,Ethique professionnelle siw,120,
+3SC,SIW,S2,Projet de fin d’étude,20,
+3SC,IASD,S1,Data Visualization,159,information visualization
+3SC,IASD,S1,Knowledge graphs & Sem Tech,158,knowledge representation|xml
+3SC,IASD,S1,Advanced Deep Learning,157,neural networks|machine learning
+3SC,IASD,S1,Computer Vision & Images Processing,156,computer vision|image processing
+3SC,IASD,S1,Cloud and Fog computing IASD,155,cloud computing|distributed systems
+3SC,IASD,S1,Advanced AI,154,artificial intelligence|metaheuristics
+3SC,IASD,S1,Robotique,153,robotics
+3SC,IASD,S1,Network Sciences,152,social network analysis|graph theory
+3SC,CYS,S1,Digital Forencics,208,information security
+3SC,CYS,S1,Emerging Security Technologies,207,information security
+3SC,CYS,S1,Critical Thinking and Creativity Skills,206,
+3SC,CYS,S1,Cloud and IoT Security,205,cloud computing|internet of things|information security
+3SC,CYS,S1,Malware Analysis,204,malware|information security
+3SC,CYS,S1,AI for CyberSecurity,203,artificial intelligence|machine learning|information security
+3SC,CYS,S1,Identity & Access Management,202,authentication|information security|privacy
+3SC,CYS,S1,Entrepreneurship and Professional Ethics,201,
+3SC,CYS,S1,Ethical Hacking,200,ethical hacking|information security
